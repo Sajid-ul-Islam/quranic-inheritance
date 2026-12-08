@@ -1,58 +1,176 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" dir="ltr" data-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Quranic Inheritance (Faraid) | কুরআনিক উত্তরাধিকার | المواريث</title>
+  <meta name="description" content="Trilingual Quranic Inheritance (Faraid) calculator with exact rational fractions, step-by-step math, charts, estate deductions, and Surah An-Nisa references.">
+  <title>Quranic Inheritance (Faraid) | কুরআনিক উত্তরাধিকার | المواريث الشرعية</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --card-dim: #eef1f5;
-      --text: #111827;
-      --muted: #5f6368;
-      --border: #e1e5eb;
-      --accent: #2575fc;
-      --accent-soft: #dcf1ff;
-      --c1: #2575fc; --c2: #228a49; --c3: #705ec2; --c4: #c84288; --c5: #62991b; --c6: #997112;
-      --shadow: 0 2px 10px rgba(0,0,0,0.05);
+      --bg-canvas: oklch(0.962 0.005 245);
+      --bg-surface: oklch(0.985 0.003 245);
+      --bg-elevated: oklch(0.993 0.002 245);
+      --bg-subtle: oklch(0.938 0.007 245);
+      --text-primary: oklch(0.205 0.016 250);
+      --text-secondary: oklch(0.405 0.016 250);
+      --border-subtle: oklch(0.525 0.014 250);
+      --border-divider: oklch(0.865 0.008 245);
+      --bg-accent: oklch(0.475 0.165 252);
+      --text-on-accent: oklch(0.985 0.004 252);
+      --bg-accent-soft: oklch(0.922 0.036 250);
+      --text-on-accent-soft: oklch(0.255 0.085 252);
+      --bg-warn-soft: oklch(0.935 0.045 78);
+      --text-on-warn-soft: oklch(0.285 0.075 65);
+      --border-warn: oklch(0.545 0.125 68);
+      --bg-ok-soft: oklch(0.932 0.042 155);
+      --text-on-ok-soft: oklch(0.265 0.075 155);
+
+      --c1: oklch(0.475 0.165 255);
+      --on-c1: oklch(0.985 0.005 255);
+      --c2: oklch(0.460 0.135 155);
+      --on-c2: oklch(0.985 0.005 155);
+      --c3: oklch(0.465 0.155 295);
+      --on-c3: oklch(0.985 0.005 295);
+      --c4: oklch(0.470 0.165 350);
+      --on-c4: oklch(0.985 0.005 350);
+      --c5: oklch(0.820 0.145 82);
+      --on-c5: oklch(0.210 0.035 82);
+      --c6: oklch(0.460 0.105 205);
+      --on-c6: oklch(0.985 0.005 205);
+      --c7: oklch(0.470 0.150 38);
+      --on-c7: oklch(0.985 0.005 38);
+      --c8: oklch(0.460 0.110 125);
+      --on-c8: oklch(0.985 0.005 125);
+
+      --focus-ring: oklch(0.475 0.165 252);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
+
+    [data-theme="dark"] {
+      --bg-canvas: oklch(0.175 0.008 250);
+      --bg-surface: oklch(0.225 0.009 250);
+      --bg-elevated: oklch(0.275 0.011 250);
+      --bg-subtle: oklch(0.255 0.010 250);
+      --text-primary: oklch(0.915 0.006 250);
+      --text-secondary: oklch(0.815 0.010 250);
+      --border-subtle: oklch(0.635 0.012 250);
+      --border-divider: oklch(0.325 0.012 250);
+      --bg-accent: oklch(0.765 0.125 250);
+      --text-on-accent: oklch(0.185 0.020 250);
+      --bg-accent-soft: oklch(0.295 0.048 252);
+      --text-on-accent-soft: oklch(0.915 0.025 250);
+      --bg-warn-soft: oklch(0.285 0.052 75);
+      --text-on-warn-soft: oklch(0.910 0.045 82);
+      --border-warn: oklch(0.735 0.125 78);
+      --bg-ok-soft: oklch(0.285 0.048 155);
+      --text-on-ok-soft: oklch(0.905 0.042 155);
+
+      --c1: oklch(0.770 0.125 250);
+      --on-c1: oklch(0.180 0.020 250);
+      --c2: oklch(0.780 0.130 155);
+      --on-c2: oklch(0.180 0.020 155);
+      --c3: oklch(0.780 0.120 295);
+      --on-c3: oklch(0.180 0.020 295);
+      --c4: oklch(0.780 0.130 350);
+      --on-c4: oklch(0.180 0.020 350);
+      --c5: oklch(0.825 0.135 85);
+      --on-c5: oklch(0.185 0.025 85);
+      --c6: oklch(0.790 0.105 205);
+      --on-c6: oklch(0.180 0.020 205);
+      --c7: oklch(0.780 0.125 42);
+      --on-c7: oklch(0.180 0.020 42);
+      --c8: oklch(0.790 0.115 125);
+      --on-c8: oklch(0.180 0.020 125);
+
+      --focus-ring: oklch(0.765 0.125 250);
+    }
+
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1015;
-        --card: #181b22;
-        --card-dim: #222630;
-        --text: #e8eaed;
-        --muted: #9aa0a6;
-        --border: #2c313d;
-        --accent: #9dd2ff;
-        --accent-soft: #192967;
-        --c1: #9dd2ff; --c2: #50e389; --c3: #d9ceff; --c4: #ffa6d7; --c5: #c8f585; --c6: #f5d77f;
-        --shadow: 0 2px 10px rgba(0,0,0,0.28);
+      :root[data-theme="auto"] {
+        --bg-canvas: oklch(0.175 0.008 250);
+        --bg-surface: oklch(0.225 0.009 250);
+        --bg-elevated: oklch(0.275 0.011 250);
+        --bg-subtle: oklch(0.255 0.010 250);
+        --text-primary: oklch(0.915 0.006 250);
+        --text-secondary: oklch(0.815 0.010 250);
+        --border-subtle: oklch(0.635 0.012 250);
+        --border-divider: oklch(0.325 0.012 250);
+        --bg-accent: oklch(0.765 0.125 250);
+        --text-on-accent: oklch(0.185 0.020 250);
+        --bg-accent-soft: oklch(0.295 0.048 252);
+        --text-on-accent-soft: oklch(0.915 0.025 250);
+        --bg-warn-soft: oklch(0.285 0.052 75);
+        --text-on-warn-soft: oklch(0.910 0.045 82);
+        --border-warn: oklch(0.735 0.125 78);
+        --bg-ok-soft: oklch(0.285 0.048 155);
+        --text-on-ok-soft: oklch(0.905 0.042 155);
+
+        --c1: oklch(0.770 0.125 250);
+        --on-c1: oklch(0.180 0.020 250);
+        --c2: oklch(0.780 0.130 155);
+        --on-c2: oklch(0.180 0.020 155);
+        --c3: oklch(0.780 0.120 295);
+        --on-c3: oklch(0.180 0.020 295);
+        --c4: oklch(0.780 0.130 350);
+        --on-c4: oklch(0.180 0.020 350);
+        --c5: oklch(0.825 0.135 85);
+        --on-c5: oklch(0.185 0.025 85);
+        --c6: oklch(0.790 0.105 205);
+        --on-c6: oklch(0.180 0.020 205);
+        --c7: oklch(0.780 0.125 42);
+        --on-c7: oklch(0.180 0.020 42);
+        --c8: oklch(0.790 0.115 125);
+        --on-c8: oklch(0.180 0.020 125);
+
+        --focus-ring: oklch(0.765 0.125 250);
       }
     }
+
     *, *::before, *::after { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 0 0 76px 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      padding: 0 0 84px 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', 'Hind Siliguri', 'Noto Naskh Arabic', sans-serif;
+      font-weight: 400;
+      line-height: 1.5;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
       -webkit-tap-highlight-color: transparent;
     }
     @media (min-width: 641px) {
-      body { padding-bottom: 28px; }
+      body { padding-bottom: 36px; }
     }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-divider);
       padding: 10px 16px;
     }
     .topbar-inner {
-      max-width: 820px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -60,23 +178,74 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { font-size: 17px; font-weight: 600; margin: 0; }
-    .seg-group { display: inline-flex; background: var(--card-dim); padding: 3px; border-radius: 999px; gap: 2px; }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand {
+      font-size: clamp(16px, 2.5vw, 18px);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .topbar-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-pill {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-divider);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
+      min-height: 28px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .seg-btn.is-active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.14); }
+    .seg-btn.is-active,
+    .seg-btn[aria-pressed="true"] {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
 
     .nav-bar {
-      max-width: 820px;
+      max-width: 900px;
       margin: 14px auto 0;
       padding: 0 14px;
       display: flex;
@@ -84,235 +253,1054 @@
     }
     .nav-btn {
       flex: 1;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
+      border: 1px solid var(--border-divider);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      gap: 7px;
+      min-height: 42px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .nav-btn.is-active {
-      background: var(--accent-soft);
-      color: var(--text);
-      border-color: var(--accent);
+    .nav-btn.is-active,
+    .nav-btn[aria-selected="true"] {
+      background: var(--bg-accent-soft);
+      color: var(--text-on-accent-soft);
+      border-color: var(--bg-accent);
     }
     @media (max-width: 640px) {
       .nav-bar {
         position: fixed;
         bottom: 0;
-        left: 0;
-        right: 0;
+        inset-inline: 0;
         margin: 0;
         padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-        background: var(--card);
-        border-top: 1px solid var(--border);
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border-divider);
         z-index: 30;
         max-width: none;
       }
       .nav-btn {
         flex-direction: column;
         padding: 7px 6px;
-        font-size: 11px;
-        border: none;
-        border-radius: 8px;
+        font-size: 11.5px;
+        border-radius: var(--radius-sm);
         gap: 3px;
       }
     }
 
-    .container { max-width: 820px; margin: 14px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
-    .tab-panel { display: none; flex-direction: column; gap: 14px; }
-    .tab-panel.is-active { display: flex; }
+    .container {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.is-active {
+      display: flex;
+    }
 
-    .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 520px) {
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 580px) {
       .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi-strip > :first-child { grid-column: 1 / -1; }
     }
-    .kpi-card { background: var(--card); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
-    .kpi-lbl { font-size: 12px; color: var(--muted); }
-    .kpi-val { font-size: clamp(18px, 3vw, 22px); font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-divider);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .kpi-val {
+      font-size: clamp(17px, 2.7vw, 21px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
-    .card-title { font-size: 15px; font-weight: 600; margin: 0; }
-    .split-bar { display: flex; height: 24px; border-radius: 8px; overflow: hidden; gap: 2px; background: var(--card-dim); }
-    .split-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; transition: width 0.2s ease; overflow: hidden; white-space: nowrap; }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-divider);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+    }
+    .btn-ghost.is-copied {
+      background: var(--bg-ok-soft);
+      color: var(--text-on-ok-soft);
+      border-color: var(--text-on-ok-soft);
+    }
+
+    .split-bar {
+      display: flex;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      gap: 2px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-divider);
+    }
+    .split-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: width 0.2s ease;
+      overflow: hidden;
+      white-space: nowrap;
+      padding-inline: 4px;
+    }
+    .split-empty {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { font-size: 12px; color: var(--muted); font-weight: 600; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: start;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-divider);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
     tr:last-child td { border-bottom: none; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
-    .num-cell { font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .muted-row td { color: var(--muted); }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-inline-end: 7px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .heir-cell-main {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+    .sub-note {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    .per-person-pill {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-accent-soft);
+      color: var(--text-on-accent-soft);
+      white-space: nowrap;
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .muted-row td {
+      color: var(--text-secondary);
+    }
 
-    .toggle-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { border: 1px solid var(--border); background: transparent; color: var(--text); padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
-    .chip.is-active { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+    .notice-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--bg-warn-soft);
+      color: var(--text-on-warn-soft);
+      border: 1px solid var(--border-warn);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .policy-bar {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
 
-    .estate-edit-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--card-dim); border-radius: 10px; }
-    .estate-edit-label { font-size: 13px; font-weight: 500; }
-    .estate-num-input { width: 185px; max-width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
-    .control-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 20px; }
-    .slider-row { display: flex; flex-direction: column; gap: 6px; }
-    .slider-label { font-size: 13px; font-weight: 500; }
-    .slider-wrap { display: flex; align-items: center; gap: 10px; }
-    input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
-    .slider-val { min-width: 64px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; background: var(--card-dim); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .preset-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-inline-end: 4px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border-divider);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+    .preset-btn.is-reset {
+      border-color: var(--border-subtle);
+      font-weight: 600;
+    }
 
-    .extra-details { border-radius: 8px; background: var(--card-dim); padding: 10px 14px; }
-    .extra-summary { cursor: pointer; font-size: 13px; font-weight: 500; }
-    .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; margin-top: 12px; }
+    .estate-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-divider);
+    }
+    .estate-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .estate-edit-label {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .estate-input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .text-num-input {
+      width: 190px;
+      max-width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    .quick-amt-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 200px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--bg-accent);
+      cursor: pointer;
+    }
+
+    .section-subtitle {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .spouse-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .inline-wives {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--text-on-accent-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .inline-wives[hidden] { display: none; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip.is-active,
+    .chip[aria-pressed="true"] {
+      background: var(--bg-accent);
+      color: var(--text-on-accent);
+      border-color: var(--bg-accent);
+      font-weight: 700;
+    }
+
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .stepper-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-divider);
+      background: var(--bg-subtle);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .stepper-card.has-count {
+      background: var(--bg-elevated);
+      border-color: var(--bg-accent);
+    }
+    .stepper-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .stepper-lbl {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stepper-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .step-btn.mini {
+      width: 24px;
+      height: 24px;
+      font-size: 14px;
+      border-radius: 999px;
+    }
+    .step-count {
+      min-width: 32px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drawer {
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-divider);
+      padding: 10px 14px;
+    }
+    .drawer-summary {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+    .drawer-summary::-webkit-details-marker { display: none; }
+    .drawer-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .drawer-chevron {
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: transform 0.15s ease;
+    }
+    details[open] > .drawer-summary .drawer-chevron {
+      transform: rotate(180deg);
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-accent-soft);
+      color: var(--text-on-accent-soft);
+    }
+    .badge-pill[hidden] { display: none; }
+    .drawer-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-divider);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deductions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .field-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-col label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .field-col .text-num-input {
+      width: 100%;
+    }
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bg-accent);
+    }
 
     /* Charts View */
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .chart-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding: 6px 10px; background: var(--card-dim); border-radius: 8px; }
-    .bar-chart { display: flex; flex-direction: column; gap: 12px; }
-    .bar-row { display: flex; flex-direction: column; gap: 5px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 13px; }
-    .bar-track { height: 14px; background: var(--card-dim); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .chart-legend {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+    }
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .bar-track {
+      height: 14px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
 
     /* Quran & Math View */
-    .math-step { padding: 10px 12px; background: var(--card-dim); border-radius: 8px; font-size: 13.5px; line-height: 1.6; }
-    .ayah-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .ayah-ref { font-size: 12px; font-weight: 600; color: var(--accent); }
-    .ayah-ar { font-size: 17px; line-height: 1.85; direction: rtl; text-align: right; font-family: 'Amiri', 'Scheherazade New', serif; }
-    .ayah-tr { font-size: 13.5px; line-height: 1.6; color: var(--text); }
-    .ayah-math { font-size: 12.5px; color: var(--muted); background: var(--card-dim); padding: 8px 10px; border-radius: 6px; }
+    .math-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .math-step {
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .verses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ayah-box {
+      border: 1px solid var(--border-divider);
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ayah-box.is-relevant {
+      border-color: var(--bg-accent);
+    }
+    .ayah-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ayah-ref {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-on-accent-soft);
+      background: var(--bg-accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .ayah-ar {
+      font-size: 18px;
+      line-height: 1.95;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+    }
+    .ayah-tr {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+    .ayah-math {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+
+    .disclaimer-footer {
+      max-width: 900px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+    .disclaimer-inner {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-divider);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .topbar-tools,
+      .nav-bar,
+      .action-row,
+      #controls-card {
+        display: none !important;
+      }
+      .topbar {
+        position: static;
+        border-bottom: 2px solid var(--border-subtle);
+      }
+      .tab-panel {
+        display: flex !important;
+      }
+      .card, .kpi-card, .disclaimer-inner {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar" id="topbar" dir="ltr">
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <h1 class="brand" id="app-title">কুরআনিক উত্তরাধিকার (ফারায়েজ)</h1>
-      <div class="seg-group" role="group" aria-label="Language switcher">
-        <button type="button" class="seg-btn is-active" data-lang="bn">বাংলা</button>
-        <button type="button" class="seg-btn" data-lang="en">English</button>
-        <button type="button" class="seg-btn" data-lang="ar">العربية</button>
+      <div class="brand-wrap">
+        <h1 class="brand" id="app-title">কুরআনিক উত্তরাধিকার (ফারায়েজ)</h1>
+        <p class="brand-sub" id="app-subtitle">হানাফি ফারায়েজ নীতি • সূরা আন-নিসা ৪:১১, ৪:১২, ৪:১৭৬</p>
+      </div>
+      <div class="topbar-tools">
+        <select id="sel-currency" class="select-pill" aria-label="Currency">
+          <option value="BDT">৳ BDT</option>
+          <option value="USD">$ USD</option>
+          <option value="SAR">ر.س SAR</option>
+          <option value="INR">₹ INR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+        <div class="seg-group" role="group" aria-label="Theme switcher">
+          <button type="button" class="seg-btn is-active" data-theme-btn="auto" aria-pressed="true" id="theme-auto">অটো</button>
+          <button type="button" class="seg-btn" data-theme-btn="light" aria-pressed="false" id="theme-light">লাইট</button>
+          <button type="button" class="seg-btn" data-theme-btn="dark" aria-pressed="false" id="theme-dark">ডার্ক</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Language switcher">
+          <button type="button" class="seg-btn is-active" data-lang="bn" aria-pressed="true">বাংলা</button>
+          <button type="button" class="seg-btn" data-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="seg-btn" data-lang="ar" aria-pressed="false">العربية</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <nav class="nav-bar" id="nav-bar" aria-label="Main navigation">
-    <button type="button" class="nav-btn is-active" data-tab="calc">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
-      <span id="nav-calc">হিসাব</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="charts">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-      <span id="nav-charts">চার্ট ও গ্রাফ</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="quran">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span id="nav-quran">কুরআন ও গণিত</span>
-    </button>
+  <nav class="nav-bar" id="nav-bar" aria-label="Main sections">
+    <div role="tablist" aria-label="Calculator views" style="display: contents;">
+      <button type="button" role="tab" class="nav-btn is-active" id="tabbtn-calc" data-tab="calc" aria-selected="true" aria-controls="tab-calc" tabindex="0">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+        <span id="nav-calc">হিসাব</span>
+      </button>
+      <button type="button" role="tab" class="nav-btn" id="tabbtn-charts" data-tab="charts" aria-selected="false" aria-controls="tab-charts" tabindex="-1">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <span id="nav-charts">চার্ট ও গ্রাফ</span>
+      </button>
+      <button type="button" role="tab" class="nav-btn" id="tabbtn-quran" data-tab="quran" aria-selected="false" aria-controls="tab-quran" tabindex="-1">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span id="nav-quran">কুরআন ও গণিত</span>
+      </button>
+    </div>
   </nav>
 
-  <main class="container" id="widget-root" dir="ltr">
+  <main class="container" id="widget-root">
     <!-- TAB 1: CALCULATOR -->
-    <section class="tab-panel is-active" id="tab-calc">
+    <section class="tab-panel is-active" id="tab-calc" role="tabpanel" aria-labelledby="tabbtn-calc">
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-lbl" id="lbl-kpi-estate">মোট নিট সম্পত্তি</div>
+          <div class="kpi-lbl" id="lbl-kpi-estate">বণ্টনযোগ্য নিট সম্পত্তি</div>
           <div class="kpi-val" id="kpi-estate">৳১২,০০,০০০</div>
+          <div class="kpi-sub" id="kpi-estate-sub"></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-lbl" id="lbl-kpi-mode">বণ্টন পদ্ধতি</div>
           <div class="kpi-val" id="kpi-mode">নির্দিষ্ট + আসাবা</div>
+          <div class="kpi-sub" id="kpi-mode-sub"></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-lbl" id="lbl-kpi-base">হিসাবের ভিত্তি</div>
+          <div class="kpi-lbl" id="lbl-kpi-base">হিসাবের ভিত্তি (আসলে মাসআলা)</div>
           <div class="kpi-val" id="kpi-base">স্বাভাবিক</div>
+          <div class="kpi-sub" id="kpi-base-sub"></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="split-bar" id="split-bar" role="img" aria-label="Share distribution"></div>
+        <div class="card-head">
+          <h2 class="card-title" id="results-title">উত্তরাধিকার বণ্টন ফলাফল</h2>
+          <div class="action-row">
+            <button type="button" class="btn-ghost" id="btn-copy-summary">
+              <span id="lbl-copy-summary">কপি সারসংক্ষেপ</span>
+            </button>
+            <button type="button" class="btn-ghost" id="btn-share-link">
+              <span id="lbl-share-link">শেয়ার লিংক</span>
+            </button>
+            <button type="button" class="btn-ghost" id="btn-print">
+              <span id="lbl-print">প্রিন্ট / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="deduction-alert" class="notice-banner" hidden></div>
+
+        <div class="split-bar" id="split-bar" role="img" aria-label="Share distribution bar"></div>
+
         <div class="table-wrap">
           <table>
+            <caption class="sr-only" id="tbl-caption">উত্তরাধিকারীদের অংশ ও টাকার পরিমাণ</caption>
             <thead>
               <tr>
-                <th id="th-heir">উত্তরাধিকারী</th>
-                <th id="th-share">অংশ</th>
-                <th id="th-pct">শতকরা</th>
-                <th id="th-amt">পরিমাণ</th>
+                <th scope="col" id="th-heir">উত্তরাধিকারী</th>
+                <th scope="col" id="th-rule">বিধি</th>
+                <th scope="col" id="th-share">ভগ্নাংশ</th>
+                <th scope="col" id="th-pct">শতকরা</th>
+                <th scope="col" id="th-amt">পরিমাণ</th>
               </tr>
             </thead>
             <tbody id="result-body"></tbody>
           </table>
         </div>
+
+        <div class="policy-bar" id="spouse-policy-bar" hidden>
+          <span id="lbl-spouse-policy">শুধু জীবনসঙ্গী অবশিষ্ট নীতি:</span>
+          <div class="seg-group" role="group" aria-label="Spouse remainder policy">
+            <button type="button" class="seg-btn is-active" id="btn-pol-bayt" data-spouse-radd="false" aria-pressed="true">বাইতুল মাল (ধ্রুপদী)</button>
+            <button type="button" class="seg-btn" id="btn-pol-radd" data-spouse-radd="true" aria-pressed="false">জীবনসঙ্গীর রদ</button>
+          </div>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="toggle-row">
-          <div class="seg-group" role="group" aria-label="Spouse selector">
-            <button type="button" class="seg-btn is-active" id="btn-sp-none" data-spouse="none">সঙ্গী নেই</button>
-            <button type="button" class="seg-btn" id="btn-sp-husband" data-spouse="husband">স্বামী</button>
-            <button type="button" class="seg-btn" id="btn-sp-wife" data-spouse="wife">স্ত্রী</button>
-          </div>
-          <div class="chip-row">
-            <button type="button" class="chip" id="chip-father">পিতা</button>
-            <button type="button" class="chip" id="chip-mother">মাতা</button>
-            <button type="button" class="chip is-active" id="chip-brother">আপন ভাই</button>
-            <button type="button" class="chip is-active" id="chip-sister">আপন বোন</button>
-          </div>
+      <div class="card" id="controls-card">
+        <div class="preset-bar">
+          <span class="preset-lbl" id="lbl-presets">উদাহরণ:</span>
+          <button type="button" class="preset-btn" data-preset="typical" id="pre-typical">সাধারণ পরিবার</button>
+          <button type="button" class="preset-btn" data-preset="minbariyyah" id="pre-awl">আউল (২৪→২৭)</button>
+          <button type="button" class="preset-btn" data-preset="umariyatayn" id="pre-umar">উমারিয়াতাইন</button>
+          <button type="button" class="preset-btn" data-preset="radd" id="pre-radd">রদ</button>
+          <button type="button" class="preset-btn" data-preset="kalalah" id="pre-kalalah">কালালাহ</button>
+          <button type="button" class="preset-btn is-reset" data-preset="reset" id="pre-reset">রিসেট</button>
         </div>
 
-        <div class="estate-edit-row">
-          <label class="estate-edit-label" for="in-estate-num" id="lbl-estate-edit">মোট নিট সম্পত্তি লিখুন (৳):</label>
-          <input id="in-estate-num" class="estate-num-input" type="number" min="0" step="1000" value="1200000" dir="ltr">
-        </div>
+        <div class="estate-box">
+          <div class="estate-top">
+            <label class="estate-edit-label" for="in-estate-num" id="lbl-estate-edit">মোট সম্পত্তি (Gross Estate):</label>
+            <div class="estate-input-group">
+              <input id="in-estate-num" class="text-num-input" type="text" inputmode="decimal" value="1200000" dir="ltr" autocomplete="off">
+            </div>
+          </div>
+          <div class="quick-amt-row">
+            <div class="slider-wrap" dir="ltr">
+              <input id="in-estate" type="range" min="0" max="100" step="1" value="12" aria-label="Estate slider">
+            </div>
+            <div class="chip-row" id="quick-amounts">
+              <button type="button" class="preset-btn" data-amt-mult="5">5</button>
+              <button type="button" class="preset-btn" data-amt-mult="10">10</button>
+              <button type="button" class="preset-btn" data-amt-mult="25">25</button>
+              <button type="button" class="preset-btn" data-amt-mult="50">50</button>
+              <button type="button" class="preset-btn" data-amt-mult="100">100</button>
+            </div>
+          </div>
 
-        <div class="control-deck">
-          <div class="slider-row">
-            <label class="slider-label" for="in-estate" id="lbl-estate-slider">সম্পত্তি স্লাইডার (লক্ষ ৳)</label>
-            <div class="slider-wrap" dir="ltr">
-              <input id="in-estate" type="range" min="1" max="50" step="1" value="12">
-              <div id="val-estate" class="slider-val">১২ লক্ষ</div>
-            </div>
-          </div>
-          <div class="slider-row">
-            <label class="slider-label" for="in-sons" id="lbl-sons">পুত্র সংখ্যা</label>
-            <div class="slider-wrap" dir="ltr">
-              <input id="in-sons" type="range" min="0" max="5" step="1" value="0">
-              <div id="val-sons" class="slider-val">০ জন</div>
-            </div>
-          </div>
-          <div class="slider-row">
-            <label class="slider-label" for="in-daughters" id="lbl-daughters">কন্যা সংখ্যা</label>
-            <div class="slider-wrap" dir="ltr">
-              <input id="in-daughters" type="range" min="0" max="5" step="1" value="1">
-              <div id="val-daughters" class="slider-val">১ জন</div>
-            </div>
-          </div>
-        </div>
-
-        <details class="extra-details">
-          <summary class="extra-summary" id="lbl-extra-summary">ভাই ও বোনের সংখ্যা পরিবর্তন করুন</summary>
-          <div class="extra-grid">
-            <div class="slider-row">
-              <label class="slider-label" for="in-brothers" id="lbl-brothers">আপন ভাই সংখ্যা</label>
-              <div class="slider-wrap" dir="ltr">
-                <input id="in-brothers" type="range" min="1" max="5" step="1" value="1">
-                <div id="val-brothers" class="slider-val">১ জন</div>
+          <details class="drawer" id="details-deductions">
+            <summary class="drawer-summary">
+              <span class="drawer-title-wrap">
+                <span id="lbl-deductions-summary">ঋণ, দাফন ও ওসিয়ত বিয়োজন (ঐচ্ছিক)</span>
+                <span class="badge-pill" id="badge-deductions" hidden></span>
+              </span>
+              <span class="drawer-chevron" aria-hidden="true">▼</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="deductions-grid">
+                <div class="field-col">
+                  <label for="in-funeral" id="lbl-funeral">কাফন-দাফন ব্যয়</label>
+                  <input id="in-funeral" class="text-num-input" type="text" inputmode="decimal" value="0" dir="ltr" autocomplete="off">
+                </div>
+                <div class="field-col">
+                  <label for="in-debt" id="lbl-debt">ঋণ ও বকেয়া মোহরানা</label>
+                  <input id="in-debt" class="text-num-input" type="text" inputmode="decimal" value="0" dir="ltr" autocomplete="off">
+                </div>
+                <div class="field-col">
+                  <label for="in-wasiyyah" id="lbl-wasiyyah">ওসিয়ত (উইল)</label>
+                  <input id="in-wasiyyah" class="text-num-input" type="text" inputmode="decimal" value="0" dir="ltr" autocomplete="off">
+                </div>
               </div>
+              <label class="check-row" for="chk-cap-wasiyyah">
+                <input type="checkbox" id="chk-cap-wasiyyah" checked>
+                <span id="lbl-cap-wasiyyah">শরয়ি নিয়ম অনুযায়ী ওসিয়ত ঋণ-পরবর্তী সম্পত্তির সর্বোচ্চ ১/৩ অংশে সীমাবদ্ধ রাখুন</span>
+              </label>
             </div>
-            <div class="slider-row">
-              <label class="slider-label" for="in-sisters" id="lbl-sisters">আপন বোন সংখ্যা</label>
-              <div class="slider-wrap" dir="ltr">
-                <input id="in-sisters" type="range" min="1" max="5" step="1" value="1">
-                <div id="val-sisters" class="slider-val">১ জন</div>
+          </details>
+        </div>
+
+        <h3 class="section-subtitle" id="lbl-sec-immediate">নিকটবর্তী উত্তরাধিকারী (Immediate Family)</h3>
+
+        <div class="toggle-row">
+          <div class="spouse-cluster">
+            <div class="seg-group" role="group" aria-label="Spouse selector">
+              <button type="button" class="seg-btn is-active" id="btn-sp-none" data-spouse="none" aria-pressed="true">সঙ্গী নেই</button>
+              <button type="button" class="seg-btn" id="btn-sp-husband" data-spouse="husband" aria-pressed="false">স্বামী</button>
+              <button type="button" class="seg-btn" id="btn-sp-wife" data-spouse="wife" aria-pressed="false">স্ত্রী</button>
+            </div>
+            <div class="inline-wives" id="wives-stepper" hidden>
+              <span id="lbl-wives-count">স্ত্রী সংখ্যা:</span>
+              <button type="button" class="step-btn mini" data-step-key="wives" data-delta="-1" aria-label="Decrease wives">−</button>
+              <span class="step-count" id="val-wives">১</span>
+              <button type="button" class="step-btn mini" data-step-key="wives" data-delta="1" aria-label="Increase wives">+</button>
+            </div>
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Parents">
+            <button type="button" class="chip" id="chip-father" aria-pressed="false">পিতা</button>
+            <button type="button" class="chip" id="chip-mother" aria-pressed="false">মাতা</button>
+          </div>
+        </div>
+
+        <div class="stepper-grid">
+          <div class="stepper-card" id="card-sons">
+            <div class="stepper-info">
+              <span class="stepper-lbl" id="lbl-sons">পুত্র</span>
+              <span class="stepper-hint" id="hint-sons"></span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-step-key="sons" data-delta="-1" aria-label="Decrease sons">−</button>
+              <span class="step-count" id="val-sons">০</span>
+              <button type="button" class="step-btn" data-step-key="sons" data-delta="1" aria-label="Increase sons">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-card" id="card-daughters">
+            <div class="stepper-info">
+              <span class="stepper-lbl" id="lbl-daughters">কন্যা</span>
+              <span class="stepper-hint" id="hint-daughters"></span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-step-key="daughters" data-delta="-1" aria-label="Decrease daughters">−</button>
+              <span class="step-count" id="val-daughters">১</span>
+              <button type="button" class="step-btn" data-step-key="daughters" data-delta="1" aria-label="Increase daughters">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-card" id="card-brothers">
+            <div class="stepper-info">
+              <span class="stepper-lbl" id="lbl-brothers">আপন ভাই</span>
+              <span class="stepper-hint" id="hint-brothers"></span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-step-key="brothers" data-delta="-1" aria-label="Decrease full brothers">−</button>
+              <span class="step-count" id="val-brothers">১</span>
+              <button type="button" class="step-btn" data-step-key="brothers" data-delta="1" aria-label="Increase full brothers">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-card" id="card-sisters">
+            <div class="stepper-info">
+              <span class="stepper-lbl" id="lbl-sisters">আপন বোন</span>
+              <span class="stepper-hint" id="hint-sisters"></span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-step-key="sisters" data-delta="-1" aria-label="Decrease full sisters">−</button>
+              <span class="step-count" id="val-sisters">১</span>
+              <button type="button" class="step-btn" data-step-key="sisters" data-delta="1" aria-label="Increase full sisters">+</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="drawer" id="details-extended">
+          <summary class="drawer-summary">
+            <span class="drawer-title-wrap">
+              <span id="lbl-extended-summary">আরও উত্তরাধিকারী (দাদা-দাদী, নাতি-নাতনি, বৈমাত্রেয় ও বৈপিত্রেয় ভাই-বোন)</span>
+              <span class="badge-pill" id="badge-extended" hidden></span>
+            </span>
+            <span class="drawer-chevron" aria-hidden="true">▼</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="chip-row" role="group" aria-label="Grandparents">
+              <button type="button" class="chip" id="chip-grandfather" aria-pressed="false">দাদা (পিতার পিতা)</button>
+              <button type="button" class="chip" id="chip-maternalGrandmother" aria-pressed="false">নানী (মাতার মাতা)</button>
+              <button type="button" class="chip" id="chip-paternalGrandmother" aria-pressed="false">দাদী (পিতার মাতা)</button>
+            </div>
+
+            <div class="stepper-grid">
+              <div class="stepper-card" id="card-grandsons">
+                <div class="stepper-info">
+                  <span class="stepper-lbl" id="lbl-grandsons">পুত্রের পুত্র (নাতি)</span>
+                  <span class="stepper-hint" id="hint-grandsons"></span>
+                </div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step-key="grandsons" data-delta="-1" aria-label="Decrease son's sons">−</button>
+                  <span class="step-count" id="val-grandsons">০</span>
+                  <button type="button" class="step-btn" data-step-key="grandsons" data-delta="1" aria-label="Increase son's sons">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-card" id="card-granddaughters">
+                <div class="stepper-info">
+                  <span class="stepper-lbl" id="lbl-granddaughters">পুত্রের কন্যা (নাতনি)</span>
+                  <span class="stepper-hint" id="hint-granddaughters"></span>
+                </div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step-key="granddaughters" data-delta="-1" aria-label="Decrease son's daughters">−</button>
+                  <span class="step-count" id="val-granddaughters">০</span>
+                  <button type="button" class="step-btn" data-step-key="granddaughters" data-delta="1" aria-label="Increase son's daughters">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-card" id="card-consanguineBrothers">
+                <div class="stepper-info">
+                  <span class="stepper-lbl" id="lbl-cbrothers">বৈমাত্রেয় ভাই (পিতার দিকের)</span>
+                  <span class="stepper-hint" id="hint-consanguineBrothers"></span>
+                </div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step-key="consanguineBrothers" data-delta="-1" aria-label="Decrease consanguine brothers">−</button>
+                  <span class="step-count" id="val-consanguineBrothers">০</span>
+                  <button type="button" class="step-btn" data-step-key="consanguineBrothers" data-delta="1" aria-label="Increase consanguine brothers">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-card" id="card-consanguineSisters">
+                <div class="stepper-info">
+                  <span class="stepper-lbl" id="lbl-csisters">বৈমাত্রেয় বোন (পিতার দিকের)</span>
+                  <span class="stepper-hint" id="hint-consanguineSisters"></span>
+                </div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step-key="consanguineSisters" data-delta="-1" aria-label="Decrease consanguine sisters">−</button>
+                  <span class="step-count" id="val-consanguineSisters">০</span>
+                  <button type="button" class="step-btn" data-step-key="consanguineSisters" data-delta="1" aria-label="Increase consanguine sisters">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-card" id="card-uterineSiblings">
+                <div class="stepper-info">
+                  <span class="stepper-lbl" id="lbl-usiblings">বৈপিত্রেয় ভাই/বোন (মায়ের দিকের)</span>
+                  <span class="stepper-hint" id="hint-uterineSiblings"></span>
+                </div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step-key="uterineSiblings" data-delta="-1" aria-label="Decrease maternal siblings">−</button>
+                  <span class="step-count" id="val-uterineSiblings">০</span>
+                  <button type="button" class="step-btn" data-step-key="uterineSiblings" data-delta="1" aria-label="Increase maternal siblings">+</button>
+                </div>
               </div>
             </div>
           </div>
@@ -321,12 +1309,12 @@
     </section>
 
     <!-- TAB 2: CHARTS & GRAPHS -->
-    <section class="tab-panel" id="tab-charts">
+    <section class="tab-panel" id="tab-charts" role="tabpanel" aria-labelledby="tabbtn-charts">
       <div class="charts-grid">
         <div class="card">
           <h2 class="card-title" id="chart-donut-title">অংশীদারিত্বের ডোনাট চার্ট</h2>
           <div class="donut-wrap">
-            <svg id="donut-svg" width="210" height="210" viewBox="0 0 210 210"></svg>
+            <svg id="donut-svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-labelledby="chart-donut-title"></svg>
             <div class="chart-legend" id="donut-legend"></div>
           </div>
         </div>
@@ -338,784 +1326,2309 @@
     </section>
 
     <!-- TAB 3: QURAN REFERENCE & MATH -->
-    <section class="tab-panel" id="tab-quran">
+    <section class="tab-panel" id="tab-quran" role="tabpanel" aria-labelledby="tabbtn-quran">
       <div class="card">
         <h2 class="card-title" id="math-title">বর্তমান সিনারিওর ধাপে ধাপে গণিত</h2>
-        <div id="math-steps" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div id="math-steps" class="math-list"></div>
       </div>
 
       <div class="card">
         <h2 class="card-title" id="quran-title">কুরআনের রেফারেন্স (সূরা আন-নিসা)</h2>
-        <div id="quran-verses" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        <div id="quran-verses" class="verses-list"></div>
       </div>
     </section>
   </main>
 
+  <footer class="disclaimer-footer">
+    <div class="disclaimer-inner" id="disclaimer-text">
+      শিক্ষামূলক সরঞ্জাম (হানাফি সিরাজিয়া ফারায়েজ নীতি ভিত্তিক) — এটি কোনো আনুষ্ঠানিক ফতোয়া নয় বা আইনি পরামর্শ নয়। বাস্তব পারিবারিক সম্পত্তি বণ্টনের পূর্বে বিজ্ঞ মুফতি বা আইন বিশেষজ্ঞের মাধ্যমে যাচাই করে নিন।
+    </div>
+  </footer>
+
   <script>
-    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    (function () {
+      'use strict';
 
-    function localizeDigits(str, lang) {
-      const s = String(str);
-      if (lang === 'bn') return s.replace(/\d/g, d => BN_DIGITS[Number(d)]);
-      if (lang === 'ar') return s.replace(/\d/g, d => AR_DIGITS[Number(d)]);
-      return s;
-    }
+      const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
-    function fmtMoney(val, lang) {
-      const rounded = Math.round(val);
-      if (lang === 'bn') return '৳' + localizeDigits(rounded.toLocaleString('en-IN'), 'bn');
-      if (lang === 'ar') return localizeDigits(rounded.toLocaleString('en-US'), 'ar') + ' ৳';
-      return '৳' + rounded.toLocaleString('en-US');
-    }
+      const CURRENCIES = {
+        BDT: { sym: '৳', pos: 'prefix', arPos: 'suffix', unitMult: 100000, unitBn: 'লক্ষ', unitEn: 'Lakh', unitAr: 'لك', locale: 'en-IN' },
+        INR: { sym: '₹', pos: 'prefix', arPos: 'suffix', unitMult: 100000, unitBn: 'লক্ষ', unitEn: 'Lakh', unitAr: 'لك', locale: 'en-IN' },
+        USD: { sym: '$', pos: 'prefix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' },
+        SAR: { sym: 'ر.س', pos: 'suffix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' },
+        GBP: { sym: '£', pos: 'prefix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' },
+        EUR: { sym: '€', pos: 'prefix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' }
+      };
 
-    const I18N = {
-      bn: {
-        title: 'কুরআনিক উত্তরাধিকার (ফারায়েজ)',
-        navCalc: 'হিসাব',
-        navCharts: 'চার্ট ও গ্রাফ',
-        navQuran: 'কুরআন ও গণিত',
-        kpiEstate: 'মোট নিট সম্পত্তি',
-        kpiMode: 'বণ্টন পদ্ধতি',
-        kpiBase: 'হিসাবের ভিত্তি',
-        thHeir: 'উত্তরাধিকারী',
-        thShare: 'অংশ',
-        thPct: 'শতকরা',
-        thAmt: 'পরিমাণ',
-        spNone: 'সঙ্গী নেই',
-        spHusband: 'স্বামী',
-        spWife: 'স্ত্রী',
-        father: 'পিতা',
-        mother: 'মাতা',
-        brother: 'আপন ভাই',
-        sister: 'আপন বোন',
-        estateEdit: 'মোট নিট সম্পত্তি লিখুন (৳):',
-        estateSlider: 'সম্পত্তি স্লাইডার (লক্ষ ৳)',
-        sons: 'পুত্র সংখ্যা',
-        daughters: 'কন্যা সংখ্যা',
-        extraSummary: 'ভাই ও বোনের সংখ্যা পরিবর্তন করুন',
-        brothers: 'আপন ভাই সংখ্যা',
-        sisters: 'আপন বোন সংখ্যা',
-        unitLakh: 'লক্ষ',
-        unitPerson: 'জন',
-        emptyMsg: 'কমপক্ষে একজন উত্তরাধিকারী নির্বাচন করুন।',
-        modeAsaba: 'আসাবা',
-        modeFixedAsaba: 'নির্দিষ্ট + আসাবা',
-        modeFixed: 'নির্দিষ্ট (জাবিল ফুরুজ)',
-        modeAwl: 'ফারায়েজ (হ্রাস)',
-        modeRadd: 'রদ',
-        modeSpouseOnly: 'শুধু জীবনসঙ্গী',
-        baseNormal: 'স্বাভাবিক',
-        baseUmariyatayn: 'উমারিয়াতাইন',
-        baseAwl: 'আউল (অনুপাত হ্রাস)',
-        baseRadd: 'রদ (পুনর্বণ্টন)',
-        baseBayt: 'বাইতুল মাল / রদ',
-        lblHusband: 'স্বামী',
-        lblWife: 'স্ত্রী',
-        lblMother: 'মাতা',
-        lblFather: 'পিতা',
-        lblSon: 'পুত্র',
-        lblDaughter: 'কন্যা',
-        lblBrother: 'আপন ভাই',
-        lblSister: 'আপন বোন',
-        remThird: 'অবশিষ্টের ১/৩',
-        fatherAsaba: '১/৬ + আসাবা',
-        asaba: 'আসাবা',
-        asaba2: 'আসাবা (২ অংশ)',
-        asaba1: 'আসাবা (১ অংশ)',
-        asaba21: 'আসাবা (২:১)',
-        asabaMaal: "আসাবা মা'আল গায়র",
-        blocked: 'বঞ্চিত (হজব)',
-        half50: '১/২ (৫০%)',
-        twoThird66: '২/৩ (৬৬.৭%)',
-        chartDonutTitle: 'অংশীদারিত্বের ডোনাট চার্ট',
-        chartBarTitle: 'তুলনামূলক বার গ্রাফ',
-        mathTitle: 'বর্তমান সিনারিওর ধাপে ধাপে গণিত',
-        quranTitle: 'কুরআনের রেফারেন্স (সূরা আন-নিসা)',
-        mathStep1: '১. মোট নিট সম্পত্তি (T):',
-        mathStep2: '২. নির্দিষ্ট অংশীদারদের (জাবিল ফুরুজ) মোট ভগ্নাংশ:',
-        mathStep3Awl: '৩. আউল (Awl): মোট ভগ্নাংশ ১-এর বেশি হওয়ায় প্রত্যেকের অংশ মোট যোগফল দিয়ে ভাগ করে কমানো হয়েছে।',
-        mathStep3Radd: '৩. রদ (Radd): কোনো আসাবা না থাকায় অবশিষ্ট অংশ জীবনসঙ্গী ছাড়া বাকিদের মাঝে পুনর্বণ্টন করা হয়েছে।',
-        mathStep3Asaba: '৩. অবশিষ্ট (আসাবা):',
-        mathFinal: '৪. চূড়ান্ত বণ্টন:'
-      },
-      en: {
-        title: 'Quranic Inheritance (Faraid)',
-        navCalc: 'Calculator',
-        navCharts: 'Charts & Graph',
-        navQuran: 'Quran & Math',
-        kpiEstate: 'Total Net Estate',
-        kpiMode: 'Distribution Mode',
-        kpiBase: 'Calculation Basis',
-        thHeir: 'Heir',
-        thShare: 'Share',
-        thPct: 'Percent',
-        thAmt: 'Amount',
-        spNone: 'No Spouse',
-        spHusband: 'Husband',
-        spWife: 'Wife',
-        father: 'Father',
-        mother: 'Mother',
-        brother: 'Full Brother',
-        sister: 'Full Sister',
-        estateEdit: 'Enter Total Net Estate (৳):',
-        estateSlider: 'Estate Slider (Lakh ৳)',
-        sons: 'Number of Sons',
-        daughters: 'Number of Daughters',
-        extraSummary: 'Adjust number of brothers & sisters',
-        brothers: 'Full Brothers',
-        sisters: 'Full Sisters',
-        unitLakh: 'Lakh',
-        unitPerson: '',
-        emptyMsg: 'Please select at least one heir.',
-        modeAsaba: 'Asaba (Residuary)',
-        modeFixedAsaba: 'Fixed + Asaba',
-        modeFixed: 'Fixed Shares',
-        modeAwl: 'Awl (Reduced)',
-        modeRadd: 'Radd (Return)',
-        modeSpouseOnly: 'Spouse Only',
-        baseNormal: 'Standard',
-        baseUmariyatayn: 'Umariyatayn',
-        baseAwl: 'Awl (Proportional)',
-        baseRadd: 'Radd (Redistribution)',
-        baseBayt: 'Bayt al-Mal / Radd',
-        lblHusband: 'Husband',
-        lblWife: 'Wife',
-        lblMother: 'Mother',
-        lblFather: 'Father',
-        lblSon: 'Son',
-        lblDaughter: 'Daughter',
-        lblBrother: 'Full Brother',
-        lblSister: 'Full Sister',
-        remThird: '1/3 of Remainder',
-        fatherAsaba: '1/6 + Asaba',
-        asaba: 'Asaba',
-        asaba2: 'Asaba (2 parts)',
-        asaba1: 'Asaba (1 part)',
-        asaba21: 'Asaba (2:1)',
-        asabaMaal: "Asaba ma'al-Ghayr",
-        blocked: 'Blocked (Hajb)',
-        half50: '1/2 (50%)',
-        twoThird66: '2/3 (66.7%)',
-        chartDonutTitle: 'Share Distribution Donut Chart',
-        chartBarTitle: 'Comparative Bar Graph',
-        mathTitle: 'Step-by-Step Math for Current Scenario',
-        quranTitle: 'Quranic References (Surah An-Nisa)',
-        mathStep1: '1. Total Net Estate (T):',
-        mathStep2: '2. Sum of Fixed Shares (Zawil Furud):',
-        mathStep3Awl: '3. Awl Applied: Fixed shares exceed 100%, so every fixed share is scaled down proportionally.',
-        mathStep3Radd: '3. Radd Applied: No residuary (Asaba) exists, so the surplus is redistributed among non-spouse fixed heirs.',
-        mathStep3Asaba: '3. Residue (Asaba):',
-        mathFinal: '4. Final Allocation:'
-      },
-      ar: {
-        title: 'المواريث الشرعية (الفرائض)',
-        navCalc: 'الحاسبة',
-        navCharts: 'الرسوم البيانية',
-        navQuran: 'القرآن والحساب',
-        kpiEstate: 'صافي التركة',
-        kpiMode: 'طريقة التوزيع',
-        kpiBase: 'أساس الحساب',
-        thHeir: 'الوارث',
-        thShare: 'النصيب',
-        thPct: 'النسبة',
-        thAmt: 'المبلغ',
-        spNone: 'بدون زوج',
-        spHusband: 'الزوج',
-        spWife: 'الزوجة',
-        father: 'الأب',
-        mother: 'الأم',
-        brother: 'أخ شقيق',
-        sister: 'أخت شقيقة',
-        estateEdit: 'أدخل إجمالي صافي التركة (৳):',
-        estateSlider: 'شريط التركة (لك ৳)',
-        sons: 'عدد الأبناء',
-        daughters: 'عدد البنات',
-        extraSummary: 'تحديد عدد الإخوة والأخوات',
-        brothers: 'عدد الإخوة الأشقاء',
-        sisters: 'عدد الأخوات الشقيقات',
-        unitLakh: 'لك',
-        unitPerson: '',
-        emptyMsg: 'يرجى اختيار وارث واحد على الأقل.',
-        modeAsaba: 'تعصيب',
-        modeFixedAsaba: 'فرض + تعصيب',
-        modeFixed: 'أصحاب الفروض',
-        modeAwl: 'عول',
-        modeRadd: 'رد',
-        modeSpouseOnly: 'أحد الزوجين فقط',
-        baseNormal: 'عادي',
-        baseUmariyatayn: 'العُمَريّتان',
-        baseAwl: 'العَوْل (نقص نسبي)',
-        baseRadd: 'الرَّد (إعادة توزيع)',
-        baseBayt: 'بيت المال / الرد',
-        lblHusband: 'الزوج',
-        lblWife: 'الزوجة',
-        lblMother: 'الأم',
-        lblFather: 'الأب',
-        lblSon: 'الابن',
-        lblDaughter: 'البنت',
-        lblBrother: 'أخ شقيق',
-        lblSister: 'أخت شقيقة',
-        remThird: '١/٣ الباقي',
-        fatherAsaba: '١/٦ + تعصيب',
-        asaba: 'تعصيب',
-        asaba2: 'تعصيب (سهمان)',
-        asaba1: 'تعصيب (سهم)',
-        asaba21: 'تعصيب (٢:١)',
-        asabaMaal: 'عصبة مع الغير',
-        blocked: 'محجوب',
-        half50: '١/٢ (٥٠٪)',
-        twoThird66: '٢/٣ (٦٦.٧٪)',
-        chartDonutTitle: 'الرسم الدائري لتوزيع الأنصبة',
-        chartBarTitle: 'الرسم البياني المقارن',
-        mathTitle: 'الحساب الرياضي خطوة بخطوة',
-        quranTitle: 'الأدلة من القرآن الكريم (سورة النساء)',
-        mathStep1: '١. إجمالي صافي التركة (T):',
-        mathStep2: '٢. مجموع أصحاب الفروض:',
-        mathStep3Awl: '٣. العول: زاد مجموع الفروض عن ١٠٠٪، فتم تقليص الأنصبة بالتناسب.',
-        mathStep3Radd: '٣. الرد: لعدم وجود عاصب، تم رد الباقي على أصحاب الفروض غير الزوجين.',
-        mathStep3Asaba: '٣. الباقي للتعصيب:',
-        mathFinal: '٤. التوزيع النهائي:'
-      }
-    };
-
-    const QURAN_REFS = [
-      {
-        ref: { bn: 'সূরা আন-নিসা — ৪:১১ (সন্তান ও পিতা-মাতা)', en: 'Surah An-Nisa — 4:11 (Children & Parents)', ar: 'سورة النساء — الآية ١١ (الأولاد والوالدان)' },
-        ar: 'يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۚ وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ ۚ فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ',
-        tr: {
-          bn: 'আল্লাহ তোমাদের সন্তানদের সম্পর্কে নির্দেশ দিচ্ছেন: এক পুত্রের অংশ দুই কন্যার অংশের সমান। কন্যা দুই বা ততোধিক হলে তারা পাবে মোট সম্পত্তির দুই-তৃতীয়াংশ (২/৩), আর একজন হলে পাবে অর্ধেক (১/২)। মৃতের সন্তান থাকলে পিতা-মাতার প্রত্যেকে পাবে এক-ষষ্ঠাংশ (১/৬); সন্তান না থাকলে মাতা পাবেন এক-তৃতীয়াংশ (১/৩)।',
-          en: 'Allah instructs you concerning your children: for the male, what is equal to the share of two females. If there are only daughters, two or more, for them is two-thirds (2/3) of the estate; if only one, her share is half (1/2). For parents, each gets one-sixth (1/6) if the deceased left children; if no children, the mother gets one-third (1/3).',
-          ar: 'تُثبت الآية قاعدة للذكر مثل حظ الأنثيين، وفرض النصف للبنت الواحدة، والثلثين للبنتين فأكثر، والسدس لكل من الأبوين مع وجود الولد، والثلث للأم عند عدم الولد.'
-        },
-        math: {
-          bn: 'গাণিতিক সূত্র: পুত্র:কন্যা = ২:১ | ১ কন্যা = ১/২ | ২+ কন্যা = ২/৩ | পিতা/মাতা = ১/৬ বা ১/৩',
-          en: 'Formula: Son:Daughter = 2:1 | 1 Daughter = 1/2 | 2+ Daughters = 2/3 | Parents = 1/6 or 1/3',
-          ar: 'المعادلة: الابن:البنت = ٢:١ | بنت واحدة = ١/٢ | بنتان فأكثر = ٢/٣ | الوالدان = ١/٦ أو ١/٣'
-        }
-      },
-      {
-        ref: { bn: 'সূরা আন-নিসা — ৪:১২ (স্বামী, স্ত্রী ও বৈপিত্রেয় ভাই-বোন)', en: 'Surah An-Nisa — 4:12 (Spouses & Maternal Siblings)', ar: 'سورة النساء — الآية ١٢ (الزوجان والإخوة لأم)' },
-        ar: 'وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ ۚ وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم',
-        tr: {
-          bn: 'স্ত্রীদের সন্তান না থাকলে স্বামী পাবেন অর্ধেক (১/২), সন্তান থাকলে এক-চতুর্থাংশ (১/৪)। স্বামীর সন্তান না থাকলে স্ত্রী পাবেন এক-চতুর্থাংশ (১/৪), সন্তান থাকলে এক-অষ্টমাংশ (১/৮)।',
-          en: 'For husbands is half (1/2) of what their wives leave if they have no child, and one-fourth (1/4) if they have a child. For wives is one-fourth (1/4) if you leave no child, and one-eighth (1/8) if you leave a child.',
-          ar: 'للزوج النصف عند عدم الولد والربع مع وجوده، وللزوجة الربع عند عدم الولد والثمن مع وجوده.'
-        },
-        math: {
-          bn: 'গাণিতিক সূত্র: স্বামী = ১/২ (সন্তানহীন) বা ১/৪ (সন্তানসহ) | স্ত্রী = ১/৪ (সন্তানহীন) বা ১/৮ (সন্তানসহ)',
-          en: 'Formula: Husband = 1/2 (no child) or 1/4 (with child) | Wife = 1/4 (no child) or 1/8 (with child)',
-          ar: 'المعادلة: الزوج = ١/٢ أو ١/٤ | الزوجة = ١/٤ أو ١/٨'
-        }
-      },
-      {
-        ref: { bn: 'সূরা আন-নিসা — ৪:১৭৬ (কালালাহ: আপন ভাই-বোন)', en: 'Surah An-Nisa — 4:176 (Kalalah: Full Siblings)', ar: 'سورة النساء — الآية ١٧٦ (الكلالة: الإخوة الأشقاء)' },
-        ar: 'يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ ۚ إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ وَلَهُ أُخْتٌ فَلَهَا نِصْفُ مَا تَرَكَ ۚ وَهُوَ يَرِثُهَا إِن لَّمْ يَكُن لَّهَا وَلَدٌ ۚ فَإِن كَانَتَا اثْنَتَيْنِ فَلَهُمَا الثُّلُثَانِ مِمَّا تَرَكَ ۚ وَإِن كَانُوا إِخْوَةً رِّجَالًا وَنِسَاءً فَلِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ',
-        tr: {
-          bn: 'পুত্র ও পিতা না থাকলে: ১ জন আপন বোন পাবেন অর্ধেক (১/২), ২ বা ততোধিক বোন পাবেন দুই-তৃতীয়াংশ (২/৩), আর ভাই ও বোন একত্রে থাকলে ভাই বোনের দ্বিগুণ (২:১ অনুপাতে) পাবেন।',
-          en: 'If there is no son or father: a single full sister receives half (1/2), two or more sisters receive two-thirds (2/3), and if brothers and sisters coexist, the male receives twice the share of the female (2:1).',
-          ar: 'إذا هلك امرؤ ليس له ولد ولا أب: للأخت الشقيقة الواحدة النصف، وللاثنتين فأكثر الثلثان، وإذا اجتمع الإخوة والأخوات فللذكر مثل حظ الأنثيين.'
-        },
-        math: {
-          bn: 'গাণিতিক সূত্র: ভাই:বোন = ২:১ অনুপাতে অবশিষ্ট (আসাবা) | শুধু বোন = ১/২ বা ২/৩ (সন্তানহীন হলে)',
-          en: 'Formula: Brother:Sister = 2:1 on residue (Asaba) | Only Sisters = 1/2 or 2/3 (if no children)',
-          ar: 'المعادلة: الأخ:الأخت = ٢:١ تعصيباً | الأخوات فقط = ١/٢ أو ٢/٣'
-        }
-      }
-    ];
-
-    function getCssVar(name, fallback = '') {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-    }
-    function contrastText(bg) {
-      const c = (bg || '').replace(/\s/g, '');
-      let r = 0, g = 0, b = 0;
-      if (c.startsWith('#')) {
-        const hex = c.slice(1);
-        const full = hex.length === 3 ? hex.split('').map(x => x + x).join('') : hex;
-        r = parseInt(full.slice(0, 2), 16);
-        g = parseInt(full.slice(2, 4), 16);
-        b = parseInt(full.slice(4, 6), 16);
-      } else {
-        const m = c.match(/\d+/g);
-        if (!m || m.length < 3) return '#000000';
-        [r, g, b] = m.map(Number);
-      }
-      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      return lum > 0.45 ? '#000000' : '#ffffff';
-    }
-
-    let state = {
-      lang: 'bn',
-      tab: 'calc',
-      spouse: 'none',
-      father: false,
-      mother: false,
-      brother: true,
-      sister: true,
-      totalEstate: 1200000,
-      sons: 0,
-      daughters: 1,
-      brotherCount: 1,
-      sisterCount: 1
-    };
-
-    const CHART_VARS = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'];
-    const CHART_FALLBACKS = ['#2575fc', '#228a49', '#705ec2', '#c84288', '#62991b', '#997112'];
-
-    function fmtCountLabel(base, count, lang) {
-      const c = localizeDigits(count, lang);
-      if (lang === 'bn') return `${base} (${c} জন)`;
-      return `${base} (${c})`;
-    }
-
-    function calculateFaraid() {
-      const t = I18N[state.lang];
-      const { spouse, father, mother, brother, sister, sons, daughters, brotherCount, sisterCount, lang } = state;
-      const bCnt = brother ? brotherCount : 0;
-      const sCnt = sister ? sisterCount : 0;
-      const sibCount = bCnt + sCnt;
-      const hasChildren = (sons + daughters) > 0;
-      const rows = [];
-      let fixedSum = 0;
-      let modeLabel = t.modeAsaba;
-      let baseLabel = t.baseNormal;
-
-      let spouseShare = 0;
-      if (spouse === 'husband') {
-        spouseShare = hasChildren ? 1 / 4 : 1 / 2;
-        rows.push({ key: 'spouse', name: t.lblHusband, fixedLabel: localizeDigits(hasChildren ? '1/4' : '1/2', lang), share: spouseShare, isFixed: true, isSpouse: true });
-        fixedSum += spouseShare;
-      } else if (spouse === 'wife') {
-        spouseShare = hasChildren ? 1 / 8 : 1 / 4;
-        rows.push({ key: 'spouse', name: t.lblWife, fixedLabel: localizeDigits(hasChildren ? '1/8' : '1/4', lang), share: spouseShare, isFixed: true, isSpouse: true });
-        fixedSum += spouseShare;
+      function normalizeText(str) {
+        return String(str == null ? '' : str).normalize('NFC').replace(/[\u200b\ufeff]/g, '');
       }
 
-      const isUmariyatayn = !hasChildren && sibCount < 2 && father && mother && spouse !== 'none';
-
-      if (mother) {
-        let mShare = 0;
-        let mLabel = '';
-        if (isUmariyatayn) {
-          mShare = (1 - spouseShare) / 3;
-          mLabel = t.remThird;
-        } else if (hasChildren || sibCount >= 2) {
-          mShare = 1 / 6;
-          mLabel = localizeDigits('1/6', lang);
-        } else {
-          mShare = 1 / 3;
-          mLabel = localizeDigits('1/3', lang);
-        }
-        rows.push({ key: 'mother', name: t.lblMother, fixedLabel: mLabel, share: mShare, isFixed: true, isSpouse: false });
-        fixedSum += mShare;
-      }
-
-      if (father) {
-        if (sons > 0) {
-          rows.push({ key: 'father', name: t.lblFather, fixedLabel: localizeDigits('1/6', lang), share: 1 / 6, isFixed: true, isSpouse: false });
-          fixedSum += 1 / 6;
-        } else if (daughters > 0) {
-          rows.push({ key: 'father', name: t.lblFather, fixedLabel: t.fatherAsaba, share: 1 / 6, isFixed: true, isSpouse: false, residueWeight: 1 });
-          fixedSum += 1 / 6;
-        } else {
-          rows.push({ key: 'father', name: t.lblFather, fixedLabel: t.asaba, share: 0, isFixed: false, isSpouse: false, residueWeight: 1 });
-        }
-      }
-
-      if (sons > 0) {
-        const totalUnits = 2 * sons + daughters;
-        rows.push({ key: 'sons', name: fmtCountLabel(t.lblSon, sons, lang), fixedLabel: daughters > 0 ? t.asaba2 : t.asaba, share: 0, isFixed: false, isSpouse: false, residueWeight: (2 * sons) / totalUnits });
-        if (daughters > 0) {
-          rows.push({ key: 'daughters', name: fmtCountLabel(t.lblDaughter, daughters, lang), fixedLabel: t.asaba1, share: 0, isFixed: false, isSpouse: false, residueWeight: daughters / totalUnits });
-        }
-      } else if (daughters > 0) {
-        const dShare = daughters === 1 ? 1 / 2 : 2 / 3;
-        rows.push({ key: 'daughters', name: fmtCountLabel(t.lblDaughter, daughters, lang), fixedLabel: daughters === 1 ? t.half50 : t.twoThird66, share: dShare, isFixed: true, isSpouse: false });
-        fixedSum += dShare;
-      }
-
-      const sibsBlocked = (sons > 0 || father);
-      if (sibCount > 0) {
-        if (sibsBlocked) {
-          const sibNames = [];
-          if (bCnt > 0) sibNames.push(fmtCountLabel(t.lblBrother, bCnt, lang));
-          if (sCnt > 0) sibNames.push(fmtCountLabel(t.lblSister, sCnt, lang));
-          rows.push({ key: 'siblings-blocked', name: sibNames.join(' / '), fixedLabel: t.blocked, share: 0, isBlocked: true });
-        } else if (daughters > 0 || bCnt > 0) {
-          const totalSibUnits = 2 * bCnt + sCnt;
-          if (bCnt > 0) rows.push({ key: 'brother', name: fmtCountLabel(t.lblBrother, bCnt, lang), fixedLabel: sCnt > 0 ? t.asaba21 : t.asaba, share: 0, isFixed: false, isSpouse: false, residueWeight: (2 * bCnt) / totalSibUnits });
-          if (sCnt > 0) rows.push({ key: 'sister', name: fmtCountLabel(t.lblSister, sCnt, lang), fixedLabel: bCnt > 0 ? t.asaba21 : t.asabaMaal, share: 0, isFixed: false, isSpouse: false, residueWeight: sCnt / totalSibUnits });
-        } else if (sCnt > 0) {
-          const sShare = sCnt === 1 ? 1 / 2 : 2 / 3;
-          rows.push({ key: 'sister', name: fmtCountLabel(t.lblSister, sCnt, lang), fixedLabel: sCnt === 1 ? t.half50 : t.twoThird66, share: sShare, isFixed: true, isSpouse: false });
-          fixedSum += sShare;
-        }
-      }
-
-      if (isUmariyatayn) baseLabel = t.baseUmariyatayn;
-
-      const eps = 1e-9;
-      let adjustmentType = 'normal';
-      const residueBefore = Math.max(0, 1 - fixedSum);
-      if (fixedSum > 1 + eps) {
-        adjustmentType = 'awl';
-        baseLabel = t.baseAwl;
-        modeLabel = t.modeAwl;
-        rows.forEach(r => { r.share = r.isFixed ? r.share / fixedSum : 0; });
-      } else {
-        const asabaRows = rows.filter(r => r.residueWeight && r.residueWeight > 0);
-        if (asabaRows.length > 0) {
-          asabaRows.forEach(r => { r.share += residueBefore * r.residueWeight; });
-          if (fixedSum > eps && residueBefore > eps) modeLabel = t.modeFixedAsaba;
-        } else if (residueBefore > eps) {
-          const raddEligible = rows.filter(r => !r.isSpouse && r.isFixed);
-          const eligibleSum = raddEligible.reduce((acc, r) => acc + r.share, 0);
-          if (eligibleSum > eps) {
-            adjustmentType = 'radd';
-            baseLabel = t.baseRadd;
-            modeLabel = t.modeRadd;
-            raddEligible.forEach(r => { r.share += residueBefore * (r.share / eligibleSum); });
-          } else if (rows.length === 1 && rows[0].isSpouse) {
-            baseLabel = t.baseBayt;
-            modeLabel = t.modeSpouseOnly;
+      function parseLocalizedNumber(raw) {
+        const clean = normalizeText(raw).trim();
+        if (!clean) return 0;
+        let ascii = '';
+        for (const ch of clean) {
+          const code = ch.codePointAt(0);
+          if (code >= 0x09E6 && code <= 0x09EF) {
+            ascii += String(code - 0x09E6);
+          } else if (code >= 0x0660 && code <= 0x0669) {
+            ascii += String(code - 0x0660);
+          } else if (code >= 0x06F0 && code <= 0x06F9) {
+            ascii += String(code - 0x06F0);
+          } else if (ch === '٫') {
+            ascii += '.';
+          } else if ((ch >= '0' && ch <= '9') || ch === '.') {
+            ascii += ch;
           }
-        } else {
-          modeLabel = t.modeFixed;
         }
+        if (!ascii) return 0;
+        const val = parseFloat(ascii);
+        return Number.isFinite(val) && val >= 0 ? val : 0;
       }
 
-      return {
-        rows: rows.filter(r => r.share > eps || r.isBlocked),
-        modeLabel,
-        baseLabel,
-        fixedSum,
-        residueBefore,
-        adjustmentType
+      function localizeDigits(str, lang) {
+        const s = String(str);
+        if (lang === 'bn') return s.replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+        if (lang === 'ar') return s.replace(/\d/g, (d) => AR_DIGITS[Number(d)]);
+        return s;
+      }
+
+      function fmtMoney(val, lang, currencyCode = 'BDT') {
+        const cur = CURRENCIES[currencyCode] || CURRENCIES.BDT;
+        const safe = Number.isFinite(val) ? Math.max(0, Math.round(val)) : 0;
+        const formatted = localizeDigits(safe.toLocaleString(lang === 'bn' ? cur.locale : 'en-US'), lang);
+        const pos = lang === 'ar' ? cur.arPos : cur.pos;
+        return pos === 'suffix' ? `${formatted} ${cur.sym}` : `${cur.sym}${formatted}`;
+      }
+
+      // --- Exact Rational Fraction Math ---
+      function gcd(a, b) {
+        let x = Math.abs(Math.trunc(a));
+        let y = Math.abs(Math.trunc(b));
+        while (y !== 0) {
+          const t = x % y;
+          x = y;
+          y = t;
+        }
+        return x || 1;
+      }
+
+      function lcm(a, b) {
+        if (!a || !b) return a || b || 1;
+        return Math.abs((a / gcd(a, b)) * b);
+      }
+
+      function frac(n, d = 1) {
+        if (d === 0) throw new Error('Division by zero in fraction');
+        if (n === 0) return { n: 0, d: 1 };
+        const sign = (n < 0) !== (d < 0) ? -1 : 1;
+        const g = gcd(n, d);
+        return { n: sign * (Math.abs(n) / g), d: Math.abs(d) / g };
+      }
+
+      function fAdd(a, b) { return frac(a.n * b.d + b.n * a.d, a.d * b.d); }
+      function fSub(a, b) { return frac(a.n * b.d - b.n * a.d, a.d * b.d); }
+      function fMul(a, b) { return frac(a.n * b.n, a.d * b.d); }
+      function fDiv(a, b) { return frac(a.n * b.d, a.d * b.n); }
+      function fCmp(a, b) { return a.n * b.d - b.n * a.d; }
+      function fToNum(a) { return a.n / a.d; }
+
+      function fmtFrac(f, lang) {
+        if (!f || f.n === 0) return localizeDigits('0', lang);
+        if (f.d === 1) return localizeDigits(String(f.n), lang);
+        return localizeDigits(`${f.n}/${f.d}`, lang);
+      }
+
+      const I18N = {
+        bn: {
+          title: 'কুরআনিক উত্তরাধিকার (ফারায়েজ)',
+          subtitle: 'হানাফি ফারায়েজ নীতি • সূরা আন-নিসা ৪:১১, ৪:১২, ৪:১৭৬',
+          themeAuto: 'অটো',
+          themeLight: 'লাইট',
+          themeDark: 'ডার্ক',
+          navCalc: 'হিসাব',
+          navCharts: 'চার্ট ও গ্রাফ',
+          navQuran: 'কুরআন ও গণিত',
+          kpiEstate: 'বণ্টনযোগ্য নিট সম্পত্তি',
+          kpiMode: 'বণ্টন পদ্ধতি',
+          kpiBase: 'হিসাবের ভিত্তি (আসলে মাসআলা)',
+          resultsTitle: 'উত্তরাধিকার বণ্টন ফলাফল',
+          copySummary: 'কপি সারসংক্ষেপ',
+          copied: 'কপি হয়েছে ✓',
+          shareLink: 'শেয়ার লিংক',
+          linkCopied: 'লিংক কপি হয়েছে ✓',
+          printBtn: 'প্রিন্ট / PDF',
+          tblCaption: 'উত্তরাধিকারীদের অংশ ও টাকার পরিমাণ',
+          thHeir: 'উত্তরাধিকারী',
+          thRule: 'বিধি',
+          thShare: 'ভগ্নাংশ',
+          thPct: 'শতকরা',
+          thAmt: 'পরিমাণ',
+          spousePolicyLbl: 'শুধু জীবনসঙ্গী অবশিষ্ট নীতি:',
+          polBayt: 'বাইতুল মাল (ধ্রুপদী)',
+          polRadd: 'জীবনসঙ্গীর রদ',
+          presetsLbl: 'উদাহরণ:',
+          preTypical: 'সাধারণ পরিবার',
+          preAwl: 'আউল (২৪→২৭)',
+          preUmar: 'উমারিয়াতাইন',
+          preRadd: 'রদ',
+          preKalalah: 'কালালাহ',
+          preReset: 'রিসেট',
+          estateEdit: 'মোট সম্পত্তি (Gross Estate):',
+          deductionsSummary: 'ঋণ, দাফন ও ওসিয়ত বিয়োজন (ঐচ্ছিক)',
+          funeral: 'কাফন-দাফন ব্যয়',
+          debt: 'ঋণ ও বকেয়া মোহরানা',
+          wasiyyah: 'ওসিয়ত (উইল)',
+          capWasiyyah: 'শরয়ি নিয়ম অনুযায়ী ওসিয়ত ঋণ-পরবর্তী সম্পত্তির সর্বোচ্চ ১/৩ অংশে সীমাবদ্ধ রাখুন',
+          wasiyyahCappedMsg: 'ওসিয়ত ঋণ-পরবর্তী সম্পত্তির ১/৩ সীমা অতিক্রম করায় স্বয়ংক্রিয়ভাবে ১/৩-এ সীমাবদ্ধ করা হয়েছে:',
+          insolventMsg: 'কাফন-দাফন ও ঋণের পরিমাণ মোট সম্পত্তির সমান বা বেশি হওয়ায় বণ্টনযোগ্য নিট সম্পত্তি শূন্য (০)।',
+          grossSub: 'মোট:',
+          deductSub: 'বিয়োজন:',
+          secImmediate: 'নিকটবর্তী উত্তরাধিকারী',
+          spNone: 'সঙ্গী নেই',
+          spHusband: 'স্বামী',
+          spWife: 'স্ত্রী',
+          wivesCount: 'স্ত্রী সংখ্যা:',
+          father: 'পিতা',
+          mother: 'মাতা',
+          sons: 'পুত্র',
+          daughters: 'কন্যা',
+          brothers: 'আপন ভাই',
+          sisters: 'আপন বোন',
+          extendedSummary: 'আরও উত্তরাধিকারী (দাদা-দাদী, নাতি-নাতনি, বৈমাত্রেয় ও বৈপিত্রেয় ভাই-বোন)',
+          grandfather: 'দাদা (পিতার পিতা)',
+          maternalGrandmother: 'নানী (মাতার মাতা)',
+          paternalGrandmother: 'দাদী (পিতার মাতা)',
+          grandsons: 'পুত্রের পুত্র (নাতি)',
+          granddaughters: 'পুত্রের কন্যা (নাতনি)',
+          cbrothers: 'বৈমাত্রেয় ভাই (পিতার দিকের)',
+          csisters: 'বৈমাত্রেয় বোন (পিতার দিকের)',
+          usiblings: 'বৈপিত্রেয় ভাই/বোন (মায়ের দিকের)',
+          unitPerson: 'জন',
+          eachLbl: 'জনপ্রতি',
+          activeBadge: 'সক্রিয়',
+          emptyMsg: 'কমপক্ষে একজন উত্তরাধিকারী নির্বাচন করুন।',
+          emptyBarMsg: 'কোনো উত্তরাধিকারী নির্বাচিত নেই',
+          modeNone: 'নির্বাচিত নেই',
+          modeAsaba: 'আসাবা (অবশিষ্টভোগী)',
+          modeFixedAsaba: 'নির্দিষ্ট + আসাবা',
+          modeFixed: 'নির্দিষ্ট (জাবিল ফুরুজ)',
+          modeAwl: 'আউল (আনুপাতিক হ্রাস)',
+          modeRadd: 'রদ (পুনর্বণ্টন)',
+          modeSpouseOnly: 'শুধু জীবনসঙ্গী',
+          baseNormal: 'স্বাভাবিক',
+          baseUmariyatayn: 'উমারিয়াতাইন',
+          baseAwl: 'আউল',
+          baseRadd: 'রদ',
+          baseBayt: 'বাইতুল মাল',
+          baseSpouseRadd: 'জীবনসঙ্গীর রদ',
+          baseSubPrefix: 'মূল ভিত্তি:',
+          tashihPrefix: 'তাসহিহ:',
+          lblHusband: 'স্বামী',
+          lblWife: 'স্ত্রী',
+          lblMother: 'মাতা',
+          lblFather: 'পিতা',
+          lblGrandfather: 'দাদা',
+          lblMaternalGm: 'নানী',
+          lblPaternalGm: 'দাদী',
+          lblSon: 'পুত্র',
+          lblDaughter: 'কন্যা',
+          lblGrandson: 'পুত্রের পুত্র',
+          lblGranddaughter: 'পুত্রের কন্যা',
+          lblBrother: 'আপন ভাই',
+          lblSister: 'আপন বোন',
+          lblCBrother: 'বৈমাত্রেয় ভাই',
+          lblCSister: 'বৈমাত্রেয় বোন',
+          lblUSibling: 'বৈপিত্রেয় ভাই/বোন',
+          lblBaytAlMal: 'বাইতুল মাল (রাষ্ট্রীয় তহবিল)',
+          ruleFixed: 'নির্দিষ্ট',
+          remThird: 'অবশিষ্টের ১/৩',
+          fatherAsaba: '১/৬ + আসাবা',
+          takmilah: '১/৬ (২/৩ পূর্ণকারী)',
+          gmShared: '১/৬-এর সমান অংশীদার',
+          uterineEq: '১/৩ (সমান অংশে)',
+          asaba: 'আসাবা',
+          asaba2: 'আসাবা (২ অংশ)',
+          asaba1: 'আসাবা (১ অংশ)',
+          asaba21: 'আসাবা (২:১)',
+          asabaMaal: "আসাবা মা'আল গায়র",
+          baytRule: 'অবশিষ্ট (জাবিল আরহাম না থাকলে)',
+          spouseRaddRule: 'নির্দিষ্ট + রদ',
+          blocked: 'বঞ্চিত (হজব)',
+          exhausted: 'অবশিষ্ট নেই (ইস্তিগরাক)',
+          blockedByPrefix: 'বঞ্চিত — ',
+          blockedBySuffix: ' দ্বারা',
+          blk_father: 'পিতা',
+          blk_mother: 'মাতা',
+          blk_grandfather: 'দাদা',
+          blk_sons: 'পুত্র',
+          blk_daughters: 'কন্যা',
+          blk_twoDaughters: '২+ কন্যা',
+          blk_grandsons: 'পুত্রের পুত্র',
+          blk_granddaughters: 'পুত্রের কন্যা',
+          blk_brothers: 'আপন ভাই',
+          blk_twoFullSisters: '২+ আপন বোন',
+          blk_sisterMaalGhayr: "আপন বোন (আসাবা মা'আল গায়র)",
+          chartDonutTitle: 'অংশীদারিত্বের ডোনাট চার্ট',
+          chartBarTitle: 'তুলনামূলক বার গ্রাফ',
+          mathTitle: 'বর্তমান সিনারিওর ধাপে ধাপে গণিত',
+          quranTitle: 'কুরআনের রেফারেন্স (সূরা আন-নিসা)',
+          verseRelevant: 'বর্তমান হিসাবে প্রযোজ্য',
+          mathStep1: '১. বণ্টনযোগ্য নিট সম্পত্তি (T):',
+          mathStep2: '২. নির্ধারিত অংশীদারদের (জাবিল ফুরুজ) মোট ভগ্নাংশ:',
+          mathStep3Exact: '৩. নির্ধারিত অংশের যোগফল পূর্ণ ১ (১০০%), তাই কোনো উদ্বৃত্ত বা ঘাটতি নেই।',
+          mathStep3Awl: '৩. আউল (Awl): নির্ধারিত অংশের যোগফল ১-এর বেশি হওয়ায় মূল ভিত্তি বৃদ্ধি করে প্রত্যেকের অংশ আনুপাতিকভাবে সমন্বয় করা হয়েছে',
+          mathStep3Radd: '৩. রদ (Radd): কোনো আসাবা না থাকায় অবশিষ্ট অংশ জীবনসঙ্গী ব্যতীত রক্তসম্পর্কীয় নির্ধারিত অংশীদারদের মাঝে তাদের অনুপাতে পুনর্বণ্টন করা হয়েছে।',
+          mathStep3Bayt: '৩. বাইতুল মাল: জীবনসঙ্গী ছাড়া অন্য কোনো নির্ধারিত বা আসাবা উত্তরাধিকারী না থাকায় অবশিষ্ট অংশ বাইতুল মালে ন্যস্ত হয়েছে:',
+          mathStep3SpouseRadd: '৩. জীবনসঙ্গীর রদ: অন্য কোনো উত্তরাধিকারী না থাকায় অবশিষ্ট অংশ জীবনসঙ্গীর অনুকূলে রদ করা হয়েছে।',
+          mathStep3Asaba: '৩. অবশিষ্ট অংশ (আসাবা বণ্টন):',
+          mathStepHajb: 'বঞ্চিত ও শূন্য অবশিষ্ট উত্তরাধিকারী:',
+          mathFinal: 'চূড়ান্ত হিসাব:',
+          disclaimer: 'শিক্ষামূলক সরঞ্জাম (হানাফি সিরাজিয়া ফারায়েজ নীতি ভিত্তিক) — এটি কোনো আনুষ্ঠানিক ফতোয়া নয় বা আইনি পরামর্শ নয়। বাস্তব পারিবারিক সম্পত্তি বণ্টনের পূর্বে বিজ্ঞ মুফতি বা আইন বিশেষজ্ঞের মাধ্যমে যাচাই করে নিন।'
+        },
+        en: {
+          title: 'Quranic Inheritance (Faraid)',
+          subtitle: 'Hanafi Faraid Principles • Surah An-Nisa 4:11, 4:12, 4:176',
+          themeAuto: 'Auto',
+          themeLight: 'Light',
+          themeDark: 'Dark',
+          navCalc: 'Calculator',
+          navCharts: 'Charts & Graph',
+          navQuran: 'Quran & Math',
+          kpiEstate: 'Net Distributable Estate',
+          kpiMode: 'Distribution Mode',
+          kpiBase: 'Calculation Basis (Asl)',
+          resultsTitle: 'Inheritance Distribution Breakdown',
+          copySummary: 'Copy Summary',
+          copied: 'Copied ✓',
+          shareLink: 'Share Link',
+          linkCopied: 'Link Copied ✓',
+          printBtn: 'Print / PDF',
+          tblCaption: 'Heir shares and monetary distribution',
+          thHeir: 'Heir',
+          thRule: 'Rule',
+          thShare: 'Fraction',
+          thPct: 'Percent',
+          thAmt: 'Amount',
+          spousePolicyLbl: 'Spouse-only surplus rule:',
+          polBayt: 'Bayt al-Mal (Classical)',
+          polRadd: 'Radd to Spouse',
+          presetsLbl: 'Presets:',
+          preTypical: 'Typical Family',
+          preAwl: 'Awl (24→27)',
+          preUmar: 'Umariyatayn',
+          preRadd: 'Radd',
+          preKalalah: 'Kalalah',
+          preReset: 'Reset',
+          estateEdit: 'Gross Estate Amount:',
+          deductionsSummary: 'Pre-Distribution Deductions (Funeral, Debt & Wasiyyah)',
+          funeral: 'Funeral Expenses',
+          debt: 'Debts & Unpaid Mahr',
+          wasiyyah: 'Bequest (Wasiyyah)',
+          capWasiyyah: 'Cap Wasiyyah at statutory 1/3 of post-debt estate',
+          wasiyyahCappedMsg: 'Wasiyyah exceeded 1/3 of the post-debt estate and was capped at 1/3:',
+          insolventMsg: 'Funeral expenses and debts equal or exceed the gross estate; net distributable estate is 0.',
+          grossSub: 'Gross:',
+          deductSub: 'Deductions:',
+          secImmediate: 'Immediate Family Heirs',
+          spNone: 'No Spouse',
+          spHusband: 'Husband',
+          spWife: 'Wife',
+          wivesCount: 'Wives:',
+          father: 'Father',
+          mother: 'Mother',
+          sons: 'Sons',
+          daughters: 'Daughters',
+          brothers: 'Full Brothers',
+          sisters: 'Full Sisters',
+          extendedSummary: 'Extended Heirs (Grandparents, Grandchildren & Half-Siblings)',
+          grandfather: 'Paternal Grandfather',
+          maternalGrandmother: 'Maternal Grandmother',
+          paternalGrandmother: 'Paternal Grandmother',
+          grandsons: "Son's Sons",
+          granddaughters: "Son's Daughters",
+          cbrothers: 'Consanguine Brothers',
+          csisters: 'Consanguine Sisters',
+          usiblings: 'Maternal (Uterine) Siblings',
+          unitPerson: '',
+          eachLbl: 'Each',
+          activeBadge: 'active',
+          emptyMsg: 'Please select at least one surviving heir.',
+          emptyBarMsg: 'No heirs selected',
+          modeNone: 'None Selected',
+          modeAsaba: 'Asaba (Residuary)',
+          modeFixedAsaba: 'Fixed + Asaba',
+          modeFixed: 'Fixed Shares',
+          modeAwl: 'Awl (Reduced)',
+          modeRadd: 'Radd (Return)',
+          modeSpouseOnly: 'Spouse Only',
+          baseNormal: 'Standard',
+          baseUmariyatayn: 'Umariyatayn',
+          baseAwl: 'Awl (Proportional)',
+          baseRadd: 'Radd (Redistribution)',
+          baseBayt: 'Bayt al-Mal',
+          baseSpouseRadd: 'Spouse Radd',
+          baseSubPrefix: 'Base (Asl):',
+          tashihPrefix: 'Tashih:',
+          lblHusband: 'Husband',
+          lblWife: 'Wife',
+          lblMother: 'Mother',
+          lblFather: 'Father',
+          lblGrandfather: 'Paternal Grandfather',
+          lblMaternalGm: 'Maternal Grandmother',
+          lblPaternalGm: 'Paternal Grandmother',
+          lblSon: 'Son',
+          lblDaughter: 'Daughter',
+          lblGrandson: "Son's Son",
+          lblGranddaughter: "Son's Daughter",
+          lblBrother: 'Full Brother',
+          lblSister: 'Full Sister',
+          lblCBrother: 'Consanguine Brother',
+          lblCSister: 'Consanguine Sister',
+          lblUSibling: 'Maternal Sibling',
+          lblBaytAlMal: 'Bayt al-Mal (Public Treasury)',
+          ruleFixed: 'Fixed',
+          remThird: '1/3 of Remainder',
+          fatherAsaba: '1/6 + Asaba',
+          takmilah: '1/6 (Completing 2/3)',
+          gmShared: '1/6 Shared Equally',
+          uterineEq: '1/3 Shared Equally',
+          asaba: 'Asaba',
+          asaba2: 'Asaba (2 parts)',
+          asaba1: 'Asaba (1 part)',
+          asaba21: 'Asaba (2:1)',
+          asabaMaal: "Asaba ma'al-Ghayr",
+          baytRule: 'Remainder (absent blood heirs)',
+          spouseRaddRule: 'Fixed + Radd',
+          blocked: 'Blocked (Hajb)',
+          exhausted: 'No Residue (Istighraq)',
+          blockedByPrefix: 'Blocked by ',
+          blockedBySuffix: '',
+          blk_father: 'Father',
+          blk_mother: 'Mother',
+          blk_grandfather: 'Paternal Grandfather',
+          blk_sons: 'Son',
+          blk_daughters: 'Daughter',
+          blk_twoDaughters: '2+ Daughters',
+          blk_grandsons: "Son's Son",
+          blk_granddaughters: "Son's Daughter",
+          blk_brothers: 'Full Brother',
+          blk_twoFullSisters: '2+ Full Sisters',
+          blk_sisterMaalGhayr: "Full Sister (Asaba ma'al-Ghayr)",
+          chartDonutTitle: 'Share Distribution Donut Chart',
+          chartBarTitle: 'Comparative Bar Graph',
+          mathTitle: 'Step-by-Step Math for Current Scenario',
+          quranTitle: 'Quranic References (Surah An-Nisa)',
+          verseRelevant: 'Active in current case',
+          mathStep1: '1. Net Distributable Estate (T):',
+          mathStep2: '2. Sum of Fixed Shares (Zawil Furud):',
+          mathStep3Exact: '3. Fixed shares sum to exactly 1 (100%), leaving neither surplus nor deficit.',
+          mathStep3Awl: '3. Awl Applied: Fixed shares exceed 1, so the base denominator increases proportionally',
+          mathStep3Radd: '3. Radd Applied: No residuary (Asaba) exists, so the surplus is returned proportionally to non-spouse fixed heirs.',
+          mathStep3Bayt: '3. Bayt al-Mal: With no residuary or blood fixed heirs, the remainder goes to Bayt al-Mal:',
+          mathStep3SpouseRadd: '3. Spouse Radd: With no other surviving heirs, the remainder is returned to the spouse.',
+          mathStep3Asaba: '3. Residue for Asaba:',
+          mathStepHajb: 'Blocked / Zero-Residue Heirs:',
+          mathFinal: 'Final Allocation:',
+          disclaimer: 'Educational tool based on standard Hanafi (Sirajiyyah) Faraid principles — not a formal fatwa or legal advice. Always verify real-world estate distributions with a qualified scholar (Mufti) or legal counsel.'
+        },
+        ar: {
+          title: 'المواريث الشرعية (الفرائض)',
+          subtitle: 'أصول الفرائض الحنفية • سورة النساء ١١، ١٢، ١٧٦',
+          themeAuto: 'تلقائي',
+          themeLight: 'فاتح',
+          themeDark: 'داكن',
+          navCalc: 'الحاسبة',
+          navCharts: 'الرسوم البيانية',
+          navQuran: 'القرآن والحساب',
+          kpiEstate: 'صافي التركة القابلة للتوزيع',
+          kpiMode: 'طريقة التوزيع',
+          kpiBase: 'أصل المسألة',
+          resultsTitle: 'نتائج تقسيم التركة',
+          copySummary: 'نسخ الملخص',
+          copied: 'تم النسخ ✓',
+          shareLink: 'مشاركة الرابط',
+          linkCopied: 'تم نسخ الرابط ✓',
+          printBtn: 'طباعة / PDF',
+          tblCaption: 'جدول أنصبة الورثة والمبالغ المستحقة',
+          thHeir: 'الوارث',
+          thRule: 'الصفة',
+          thShare: 'الكسر',
+          thPct: 'النسبة',
+          thAmt: 'المبلغ',
+          spousePolicyLbl: 'حكم الباقي عند انفراد أحد الزوجين:',
+          polBayt: 'بيت المال (الأصل)',
+          polRadd: 'الرد على الزوجين',
+          presetsLbl: 'أمثلة:',
+          preTypical: 'أسرة معتادة',
+          preAwl: 'عول المنبرية (٢٤←٢٧)',
+          preUmar: 'العمريتان',
+          preRadd: 'مسألة رد',
+          preKalalah: 'الكلالة',
+          preReset: 'إعادة ضبط',
+          estateEdit: 'إجمالي التركة:',
+          deductionsSummary: 'الحقوق المتعلقة بالتركة (التجهيز، الديون، الوصية)',
+          funeral: 'مؤنة التجهيز والدفن',
+          debt: 'الديون والمهر المؤجل',
+          wasiyyah: 'الوصية',
+          capWasiyyah: 'تقييد الوصية بثلث الباقي بعد الديون شرعاً (١/٣)',
+          wasiyyahCappedMsg: 'تجاوزت الوصية ثلث التركة بعد الديون فتم تقييدها بالثلث الشرعي:',
+          insolventMsg: 'استغرقت نفقات التجهيز والديون جميع التركة؛ صافي التركة صفر.',
+          grossSub: 'الإجمالي:',
+          deductSub: 'الخصومات:',
+          secImmediate: 'الورثة الأقربون',
+          spNone: 'بدون زوج',
+          spHusband: 'الزوج',
+          spWife: 'الزوجة',
+          wivesCount: 'عدد الزوجات:',
+          father: 'الأب',
+          mother: 'الأم',
+          sons: 'الأبناء',
+          daughters: 'البنات',
+          brothers: 'الإخوة الأشقاء',
+          sisters: 'الأخوات الشقيقات',
+          extendedSummary: 'ورثة إضافيون (الأجداد، أولاد الابن، الإخوة لأب ولأم)',
+          grandfather: 'الجد (أب الأب)',
+          maternalGrandmother: 'الجدة لأم',
+          paternalGrandmother: 'الجدة لأب',
+          grandsons: 'أبناء الابن',
+          granddaughters: 'بنات الابن',
+          cbrothers: 'الإخوة لأب',
+          csisters: 'الأخوات لأب',
+          usiblings: 'الإخوة والأخوات لأم',
+          unitPerson: '',
+          eachLbl: 'لكل فرد',
+          activeBadge: 'نشط',
+          emptyMsg: 'يرجى اختيار وارث واحد على الأقل.',
+          emptyBarMsg: 'لم يتم اختيار ورثة',
+          modeNone: 'لا يوجد',
+          modeAsaba: 'تعصيب',
+          modeFixedAsaba: 'فرض + تعصيب',
+          modeFixed: 'أصحاب الفروض',
+          modeAwl: 'عول',
+          modeRadd: 'رد',
+          modeSpouseOnly: 'أحد الزوجين فقط',
+          baseNormal: 'عادي',
+          baseUmariyatayn: 'العمريتان',
+          baseAwl: 'العول',
+          baseRadd: 'الرد',
+          baseBayt: 'بيت المال',
+          baseSpouseRadd: 'الرد على الزوج',
+          baseSubPrefix: 'أصل المسألة:',
+          tashihPrefix: 'التصحيح:',
+          lblHusband: 'الزوج',
+          lblWife: 'الزوجة',
+          lblMother: 'الأم',
+          lblFather: 'الأب',
+          lblGrandfather: 'الجد لأب',
+          lblMaternalGm: 'الجدة لأم',
+          lblPaternalGm: 'الجدة لأب',
+          lblSon: 'الابن',
+          lblDaughter: 'البنت',
+          lblGrandson: 'ابن الابن',
+          lblGranddaughter: 'بنت الابن',
+          lblBrother: 'أخ شقيق',
+          lblSister: 'أخت شقيقة',
+          lblCBrother: 'أخ لأب',
+          lblCSister: 'أخت لأب',
+          lblUSibling: 'أخ/أخت لأم',
+          lblBaytAlMal: 'بيت المال',
+          ruleFixed: 'فرض',
+          remThird: '١/٣ الباقي',
+          fatherAsaba: '١/٦ + تعصيب',
+          takmilah: '١/٦ (تكملة الثلثين)',
+          gmShared: '١/٦ مناصفة',
+          uterineEq: '١/٣ بالسوية',
+          asaba: 'تعصيب',
+          asaba2: 'تعصيب (سهمان)',
+          asaba1: 'تعصيب (سهم)',
+          asaba21: 'تعصيب (٢:١)',
+          asabaMaal: 'عصبة مع الغير',
+          baytRule: 'الباقي لبيت المال',
+          spouseRaddRule: 'فرض + رد',
+          blocked: 'محجوب',
+          exhausted: 'استغراق الفروض (٠)',
+          blockedByPrefix: 'محجوب بـ',
+          blockedBySuffix: '',
+          blk_father: 'الأب',
+          blk_mother: 'الأم',
+          blk_grandfather: 'الجد',
+          blk_sons: 'الابن',
+          blk_daughters: 'البنت',
+          blk_twoDaughters: 'البنتين فأكثر',
+          blk_grandsons: 'ابن الابن',
+          blk_granddaughters: 'بنت الابن',
+          blk_brothers: 'الأخ الشقيق',
+          blk_twoFullSisters: 'الأختين الشقيقتين فأكثر',
+          blk_sisterMaalGhayr: 'الأخت الشقيقة (عصبة مع الغير)',
+          chartDonutTitle: 'الرسم الدائري لتوزيع الأنصبة',
+          chartBarTitle: 'الرسم البياني المقارن',
+          mathTitle: 'الحساب الرياضي خطوة بخطوة',
+          quranTitle: 'الأدلة من القرآن الكريم (سورة النساء)',
+          verseRelevant: 'منطبقة في المسألة الحالية',
+          mathStep1: '١. صافي التركة القابلة للتوزيع (T):',
+          mathStep2: '٢. مجموع فروض أصحاب الفروض:',
+          mathStep3Exact: '٣. المسألة عادلة: مجموع الفروض يساوي ١٠٠٪ تماماً بلا باقٍ ولا عول.',
+          mathStep3Awl: '٣. العول: زاد مجموع الفروض عن الواحد الصحيح، فعالت المسألة وتقلصت الأنصبة بالتناسب',
+          mathStep3Radd: '٣. الرد: لعدم وجود عاصب، رُدَّ الفائض على أصحاب الفروض النسبية غير الزوجين بنسبة فروضهم.',
+          mathStep3Bayt: '٣. بيت المال: لعدم وجود عاصب ولا صاحب فرض نسبي، يؤول الباقي إلى بيت المال:',
+          mathStep3SpouseRadd: '٣. الرد على الزوجين: عند عدم وجود وارث آخر يُرد الباقي على الزوج/الزوجة على القول المفتى به عند عدم انتظام بيت المال.',
+          mathStep3Asaba: '٣. الباقي للتعصيب:',
+          mathStepHajb: 'الورثة المحجوبون أو المستغرقون:',
+          mathFinal: 'التوزيع النهائي:',
+          disclaimer: 'أداة تعليمية مبنية على قواعد الفرائض الحنفية (السراجية) — وليست فتوى رسمية أو استشارة قانونية. يُرجى مراجعة العلماء المختصين أو الجهات القضائية في قسمة التركات الواقعية.'
+        }
       };
-    }
 
-    function applyLanguage() {
-      const lang = state.lang;
-      const t = I18N[lang];
-      const dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('widget-root').setAttribute('dir', dir);
-      document.getElementById('topbar').setAttribute('dir', dir);
-      document.getElementById('nav-bar').setAttribute('dir', dir);
-      document.documentElement.setAttribute('lang', lang);
+      const QURAN_REFS = [
+        {
+          id: '4:11',
+          ref: {
+            bn: 'সূরা আন-নিসা — ৪:১১ (সন্তান, পিতা-মাতা ও ওসিয়ত/ঋণ)',
+            en: 'Surah An-Nisa — 4:11 (Children, Parents & Debt/Wasiyyah)',
+            ar: 'سورة النساء — الآية ١١ (الأولاد والوالدان والوصية والدين)'
+          },
+          ar: 'يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۚ وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ ۚ فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ ۚ فَإِن كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِي بِهَا أَوْ دَيْنٍ',
+          tr: {
+            bn: 'আল্লাহ তোমাদের সন্তানদের সম্পর্কে নির্দেশ দিচ্ছেন: এক পুত্রের অংশ দুই কন্যার অংশের সমান। শুধু কন্যা দুই বা ততোধিক হলে তারা পাবে মোট সম্পত্তির দুই-তৃতীয়াংশ (২/৩), আর একজন হলে অর্ধেক (১/২)। মৃতের সন্তান থাকলে পিতা-মাতার প্রত্যেকে পাবেন এক-ষষ্ঠাংশ (১/৬); সন্তান না থাকলে মাতা পাবেন এক-তৃতীয়াংশ (১/৩), তবে মৃতের একাধিক ভাই-বোন থাকলে মাতা পাবেন এক-ষষ্ঠাংশ (১/৬)—এ সবই ওসিয়ত পূর্ণ করা ও ঋণ পরিশোধের পর।',
+            en: 'Allah instructs you concerning your children: for the male, what is equal to the share of two females. If there are only daughters, two or more, for them is two-thirds (2/3) of the estate; if only one, for her is half (1/2). For parents, to each one of them is a sixth (1/6) if the deceased left a child; if no child and the parents inherit, the mother has a third (1/3); if the deceased left siblings, the mother has a sixth (1/6) — after any bequest made or debt.',
+            ar: 'تُقرر الآية قاعدة للذكر مثل حظ الأنثيين في الأولاد، وفرض النصف للبنت الواحدة والثلثين للبنتين فأكثر، والسدس لكل من الأبوين مع الفرع الوارث، والثلث للأم عند عدمه وعدم جمع من الإخوة، والسدس للأم مع جمع من الإخوة، بعد الوصية والدين.'
+          },
+          math: {
+            bn: 'সূত্র: পুত্র:কন্যা = ২:১ | ১ কন্যা = ১/২ | ২+ কন্যা = ২/৩ | পিতা/মাতা = ১/৬ (সন্তানসহ) | ২+ ভাই-বোন থাকলে মাতা = ১/৬',
+            en: 'Formula: Son:Daughter = 2:1 | 1 Daughter = 1/2 | 2+ Daughters = 2/3 | Parents = 1/6 (with child) | Mother = 1/6 (with 2+ siblings)',
+            ar: 'المعادلة: الابن:البنت = ٢:١ | بنت = ١/٢ | بنتان+ = ٢/٣ | الأبوان = ١/٦ مع الولد | الأم = ١/٦ مع الإخوة'
+          }
+        },
+        {
+          id: '4:12',
+          ref: {
+            bn: 'সূরা আন-নিসা — ৪:১২ (স্বামী, স্ত্রী ও বৈপিত্রেয় ভাই-বোন)',
+            en: 'Surah An-Nisa — 4:12 (Spouses & Maternal/Uterine Siblings)',
+            ar: 'سورة النساء — الآية ١٢ (الزوجان والإخوة لأم)'
+          },
+          ar: 'وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِينَ بِهَا أَوْ دَيْنٍ ۚ وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم ۚ مِّن بَعْدِ وَصِيَّةٍ تُوصُونَ بِهَا أَوْ دَيْنٍ ۗ وَإِن كَانَ رَجُلٌ يُورَثُ كَلَالَةً أَوِ امْرَأَةٌ وَلَهُ أَخٌ أَوْ أُخْتٌ فَلِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ ۚ فَإِن كَانُوا أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ',
+          tr: {
+            bn: 'স্ত্রীদের সন্তান না থাকলে স্বামী পাবেন অর্ধেক (১/২), সন্তান থাকলে এক-চতুর্থাংশ (১/৪)। স্বামীর সন্তান না থাকলে স্ত্রী (বা স্ত্রীগণ সম্মিলিতভাবে) পাবেন এক-চতুর্থাংশ (১/৪), সন্তান থাকলে এক-অষ্টমাংশ (১/৮)। আর পিতা/দাদা ও সন্তানহীন (কালালাহ) অবস্থায় মায়ের দিকের (বৈপিত্রেয়) ১ জন ভাই বা বোন থাকলে সে পাবে এক-ষষ্ঠাংশ (১/৬), আর একের অধিক হলে তারা সকলে এক-তৃতীয়াংশে (১/৩) সমান অংশীদার হবে।',
+            en: 'For husbands is half (1/2) if wives leave no child, or one-fourth (1/4) with a child. For wives is one-fourth (1/4) if you leave no child, or one-eighth (1/8) with a child. In Kalalah (no ascendant or descendant), if there is one maternal (uterine) brother or sister, he or she gets one-sixth (1/6); if more than one, they share equally in one-third (1/3).',
+            ar: 'للزوج النصف عند عدم الفرع الوارث والربع معه، وللزوجة (أو الزوجات) الربع عند عدمه والثمن معه، وللأخ أو الأخت لأم في الكلالة السدس للواحد والثلث للاثنين فأكثر بالسوية بين الذكر والأنثى.'
+          },
+          math: {
+            bn: 'সূত্র: স্বামী = ১/২ বা ১/৪ | স্ত্রী(গণ) = ১/৪ বা ১/৮ | বৈপিত্রেয় ভাই/বোন: ১ জন = ১/৬, ২+ জন = ১/৩ (নারী-পুরুষ সমান)',
+            en: 'Formula: Husband = 1/2 or 1/4 | Wife/Wives = 1/4 or 1/8 | Maternal Siblings: 1 = 1/6, 2+ = 1/3 (equal 1:1)',
+            ar: 'المعادلة: الزوج = ١/٢ أو ١/٤ | الزوجة = ١/٤ أو ١/٨ | الإخوة لأم: واحد = ١/٦، اثنان فأكثر = ١/٣ بالتساوي'
+          }
+        },
+        {
+          id: '4:176',
+          ref: {
+            bn: 'সূরা আন-নিসা — ৪:১৭৬ (কালালাহ: আপন ও বৈমাত্রেয় ভাই-বোন)',
+            en: 'Surah An-Nisa — 4:176 (Kalalah: Full & Consanguine Siblings)',
+            ar: 'سورة النساء — الآية ١٧٦ (الكلالة: الإخوة الأشقاء ولأب)'
+          },
+          ar: 'يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ ۚ إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ وَلَهُ أُخْتٌ فَلَهَا نِصْفُ مَا تَرَكَ ۚ وَهُوَ يَرِثُهَا إِن لَّمْ يَكُن لَّهَا وَلَدٌ ۚ فَإِن كَانَتَا اثْنَتَيْنِ فَلَهُمَا الثُّلُثَانِ مِمَّا تَرَكَ ۚ وَإِن كَانُوا إِخْوَةً رِّجَالًا وَنِسَاءً فَلِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ',
+          tr: {
+            bn: 'পুত্র/পৌত্র ও পিতা/দাদা না থাকলে: ১ জন আপন বোন পাবেন অর্ধেক (১/২), ২ বা ততোধিক বোন পাবেন দুই-তৃতীয়াংশ (২/৩), আর ভাই ও বোন একত্রে থাকলে পুরুষ নারীর দ্বিগুণ (২:১ অনুপাতে আসাবা) পাবেন। আপন ভাই-বোনের অনুপস্থিতিতে বৈমাত্রেয় ভাই-বোন একই বিধানে উত্তরাধিকারী হন।',
+            en: 'With no male descendant or male ascendant: a single full sister receives half (1/2), two or more sisters receive two-thirds (2/3), and if brothers and sisters coexist, the male receives twice the share of the female (2:1 Asaba). Consanguine siblings follow the same rule in the absence of full siblings.',
+            ar: 'عند عدم الفرع الوارث الذكر والأصل الوارث الذكر: للأخت الشقيقة الواحدة النصف، وللاثنتين فأكثر الثلثان، ومع الأخ الشقيق بالتعصيب للذكر مثل حظ الأنثيين، وكذلك الإخوة لأب عند عدم الأشقاء.'
+          },
+          math: {
+            bn: 'সূত্র: ভাই:বোন = ২:১ (আসাবা) | শুধু বোন = ১/২ বা ২/৩ | কন্যার সাথে বোন = আসাবা মা’আল গায়র',
+            en: "Formula: Brother:Sister = 2:1 (Asaba) | Sisters alone = 1/2 or 2/3 | Sister with Daughter = Asaba ma'al-Ghayr",
+            ar: 'المعادلة: الأخ:الأخت = ٢:١ تعصيباً | الأخوات فقط = ١/٢ أو ٢/٣ | مع البنات = عصبة مع الغير'
+          }
+        }
+      ];
 
-      document.getElementById('app-title').textContent = t.title;
-      document.getElementById('nav-calc').textContent = t.navCalc;
-      document.getElementById('nav-charts').textContent = t.navCharts;
-      document.getElementById('nav-quran').textContent = t.navQuran;
-      document.getElementById('lbl-kpi-estate').textContent = t.kpiEstate;
-      document.getElementById('lbl-kpi-mode').textContent = t.kpiMode;
-      document.getElementById('lbl-kpi-base').textContent = t.kpiBase;
-      document.getElementById('th-heir').textContent = t.thHeir;
-      document.getElementById('th-share').textContent = t.thShare;
-      document.getElementById('th-pct').textContent = t.thPct;
-      document.getElementById('th-amt').textContent = t.thAmt;
-      document.getElementById('btn-sp-none').textContent = t.spNone;
-      document.getElementById('btn-sp-husband').textContent = t.spHusband;
-      document.getElementById('btn-sp-wife').textContent = t.spWife;
-      document.getElementById('chip-father').textContent = t.father;
-      document.getElementById('chip-mother').textContent = t.mother;
-      document.getElementById('chip-brother').textContent = t.brother;
-      document.getElementById('chip-sister').textContent = t.sister;
-      document.getElementById('lbl-estate-edit').textContent = t.estateEdit;
-      document.getElementById('lbl-estate-slider').textContent = t.estateSlider;
-      document.getElementById('lbl-sons').textContent = t.sons;
-      document.getElementById('lbl-daughters').textContent = t.daughters;
-      document.getElementById('lbl-extra-summary').textContent = t.extraSummary;
-      document.getElementById('lbl-brothers').textContent = t.brothers;
-      document.getElementById('lbl-sisters').textContent = t.sisters;
-      document.getElementById('chart-donut-title').textContent = t.chartDonutTitle;
-      document.getElementById('chart-bar-title').textContent = t.chartBarTitle;
-      document.getElementById('math-title').textContent = t.mathTitle;
-      document.getElementById('quran-title').textContent = t.quranTitle;
-    }
+      const CHART_PALETTE = [
+        { bg: '--c1', fg: '--on-c1' },
+        { bg: '--c2', fg: '--on-c2' },
+        { bg: '--c3', fg: '--on-c3' },
+        { bg: '--c4', fg: '--on-c4' },
+        { bg: '--c5', fg: '--on-c5' },
+        { bg: '--c6', fg: '--on-c6' },
+        { bg: '--c7', fg: '--on-c7' },
+        { bg: '--c8', fg: '--on-c8' }
+      ];
 
-    function renderCharts(activeRows) {
-      const lang = state.lang;
-      const svg = document.getElementById('donut-svg');
-      const legend = document.getElementById('donut-legend');
-      const barChart = document.getElementById('bar-chart');
-      svg.replaceChildren();
-      legend.replaceChildren();
-      barChart.replaceChildren();
+      function fmtCountLabel(base, count, lang, showSingleCount = false) {
+        if (count <= 1 && !showSingleCount) return base;
+        const c = localizeDigits(count, lang);
+        if (lang === 'bn') return `${base} (${c} জন)`;
+        return `${base} (${c})`;
+      }
 
-      if (activeRows.length === 0) return;
+      function calculateDeductions(input = {}) {
+        const gross = Math.max(0, Number(input.grossEstate ?? input.totalEstate ?? 0) || 0);
+        const funeralCost = Math.max(0, Number(input.funeralCost ?? 0) || 0);
+        const debtAmount = Math.max(0, Number(input.debtAmount ?? 0) || 0);
+        const requestedWasiyyah = Math.max(0, Number(input.wasiyyahAmount ?? 0) || 0);
+        const capWasiyyah = input.capWasiyyah !== false;
 
-      const cx = 105, cy = 105, r = 74, sw = 28;
-      const circ = 2 * Math.PI * r;
-      let offset = 0;
+        const afterFuneral = Math.max(0, gross - funeralCost);
+        const afterDebt = Math.max(0, afterFuneral - debtAmount);
+        const insolvent = gross > 0 && (funeralCost + debtAmount >= gross);
+        const maxWasiyyah = afterDebt / 3;
+        const wasiyyahCapped = capWasiyyah && requestedWasiyyah > maxWasiyyah + 1e-6;
+        const effectiveWasiyyah = capWasiyyah
+          ? Math.min(requestedWasiyyah, maxWasiyyah)
+          : Math.min(requestedWasiyyah, afterDebt);
+        const netEstate = Math.max(0, afterDebt - effectiveWasiyyah);
+        const totalDeductions = gross - netEstate;
 
-      const bgCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      bgCircle.setAttribute('cx', cx);
-      bgCircle.setAttribute('cy', cy);
-      bgCircle.setAttribute('r', r);
-      bgCircle.setAttribute('fill', 'none');
-      bgCircle.setAttribute('stroke', 'var(--card-dim)');
-      bgCircle.setAttribute('stroke-width', sw);
-      svg.appendChild(bgCircle);
+        return {
+          grossEstate: gross,
+          funeralCost,
+          debtAmount,
+          requestedWasiyyah,
+          maxWasiyyah,
+          effectiveWasiyyah,
+          wasiyyahCapped,
+          insolvent,
+          afterFuneral,
+          afterDebt,
+          totalDeductions,
+          netEstate
+        };
+      }
 
-      activeRows.forEach((row, idx) => {
-        const colorVar = CHART_VARS[idx % CHART_VARS.length];
-        const pct = row.share * 100;
-        const dash = row.share * circ;
+      function normalizeInputState(raw) {
+        const lang = I18N[raw.lang] ? raw.lang : 'bn';
+        const spouse = (raw.spouse === 'husband' || raw.spouse === 'wife') ? raw.spouse : 'none';
+        const wives = spouse === 'wife' ? Math.min(4, Math.max(1, Math.trunc(Number(raw.wives) || 1))) : 1;
+        const bCnt = typeof raw.brothers === 'number'
+          ? Math.max(0, Math.trunc(raw.brothers))
+          : (raw.brother ? Math.max(1, Math.trunc(Number(raw.brotherCount) || 1)) : 0);
+        const sCnt = typeof raw.sisters === 'number'
+          ? Math.max(0, Math.trunc(raw.sisters))
+          : (raw.sister ? Math.max(1, Math.trunc(Number(raw.sisterCount) || 1)) : 0);
 
-        const arc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        arc.setAttribute('cx', cx);
-        arc.setAttribute('cy', cy);
-        arc.setAttribute('r', r);
-        arc.setAttribute('fill', 'none');
-        arc.setAttribute('stroke', `var(${colorVar})`);
-        arc.setAttribute('stroke-width', sw);
-        arc.setAttribute('stroke-dasharray', `${dash} ${circ}`);
-        arc.setAttribute('stroke-dashoffset', -offset);
-        arc.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
-        svg.appendChild(arc);
-        offset += dash;
+        return {
+          lang,
+          spouse,
+          wives,
+          spouseRadd: Boolean(raw.spouseRadd),
+          father: Boolean(raw.father),
+          mother: Boolean(raw.mother),
+          grandfather: Boolean(raw.grandfather),
+          maternalGrandmother: Boolean(raw.maternalGrandmother),
+          paternalGrandmother: Boolean(raw.paternalGrandmother),
+          sons: Math.max(0, Math.trunc(Number(raw.sons) || 0)),
+          daughters: Math.max(0, Math.trunc(Number(raw.daughters) || 0)),
+          grandsons: Math.max(0, Math.trunc(Number(raw.grandsons) || 0)),
+          granddaughters: Math.max(0, Math.trunc(Number(raw.granddaughters) || 0)),
+          brothers: bCnt,
+          sisters: sCnt,
+          consanguineBrothers: Math.max(0, Math.trunc(Number(raw.consanguineBrothers) || 0)),
+          consanguineSisters: Math.max(0, Math.trunc(Number(raw.consanguineSisters) || 0)),
+          uterineSiblings: Math.max(0, Math.trunc(Number(raw.uterineSiblings) || 0))
+        };
+      }
 
-        // Legend item
-        const item = document.createElement('div');
-        item.className = 'legend-item';
-        const left = document.createElement('span');
-        const dot = document.createElement('span');
-        dot.className = 'dot';
-        dot.style.background = `var(${colorVar})`;
-        left.append(dot, document.createTextNode(row.name));
-        const right = document.createElement('span');
-        right.className = 'num-cell';
-        right.textContent = `${localizeDigits(pct.toFixed(1), lang)}% · ${fmtMoney(row.share * state.totalEstate, lang)}`;
-        item.append(left, right);
-        legend.appendChild(item);
+      function calculateFaraid(customState) {
+        const s = normalizeInputState(customState || state);
+        const t = I18N[s.lang];
+        const {
+          lang, spouse, wives, spouseRadd,
+          father, mother, grandfather, maternalGrandmother, paternalGrandmother,
+          sons, daughters, grandsons, granddaughters,
+          brothers: bCnt, sisters: sCnt,
+          consanguineBrothers: cbCnt, consanguineSisters: csCnt,
+          uterineSiblings: uCnt
+        } = s;
 
-        // Bar item
-        const bRow = document.createElement('div');
-        bRow.className = 'bar-row';
-        const bHead = document.createElement('div');
-        bHead.className = 'bar-head';
-        const bName = document.createElement('span');
-        bName.textContent = row.name;
-        const bVal = document.createElement('span');
-        bVal.className = 'num-cell';
-        bVal.textContent = `${localizeDigits(pct.toFixed(1), lang)}% (${fmtMoney(row.share * state.totalEstate, lang)})`;
-        bHead.append(bName, bVal);
+        const hasMaleDescendant = sons > 0 || grandsons > 0;
+        const hasFemaleDescendant = daughters > 0 || granddaughters > 0;
+        const hasAnyDescendant = hasMaleDescendant || hasFemaleDescendant;
+        const totalSiblings = bCnt + sCnt + cbCnt + csCnt + uCnt;
 
-        const track = document.createElement('div');
-        track.className = 'bar-track';
-        const fill = document.createElement('div');
-        fill.className = 'bar-fill';
-        fill.style.width = `${pct.toFixed(2)}%`;
-        fill.style.background = `var(${colorVar})`;
-        track.appendChild(fill);
+        const rows = [];
+        let fixedSum = frac(0, 1);
 
-        bRow.append(bHead, track);
-        barChart.appendChild(bRow);
-      });
+        function pushActive(entry) {
+          const ff = entry.fixedFrac || frac(0, 1);
+          const rw = entry.residueWeightFrac || frac(0, 1);
+          fixedSum = fAdd(fixedSum, ff);
+          rows.push({
+            key: entry.key,
+            name: entry.name,
+            count: entry.count || 1,
+            ruleLabel: entry.ruleLabel,
+            fixedFrac: ff,
+            residueWeightFrac: rw,
+            shareFrac: frac(0, 1),
+            perPersonFrac: frac(0, 1),
+            share: 0,
+            perPersonShare: 0,
+            isFixed: ff.n > 0,
+            isAsaba: rw.n > 0,
+            isSpouse: Boolean(entry.isSpouse),
+            isBaytAlMal: Boolean(entry.isBaytAlMal),
+            isBlocked: false,
+            isExhausted: false,
+            blockedBy: null
+          });
+        }
 
-      const centerTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      centerTxt.setAttribute('x', cx);
-      centerTxt.setAttribute('y', cy + 5);
-      centerTxt.setAttribute('text-anchor', 'middle');
-      centerTxt.setAttribute('fill', 'var(--text)');
-      centerTxt.setAttribute('font-size', '14');
-      centerTxt.setAttribute('font-weight', '600');
-      centerTxt.textContent = localizeDigits('100%', lang);
-      svg.appendChild(centerTxt);
-    }
+        function pushBlocked(key, name, count, blockedBy) {
+          rows.push({
+            key,
+            name,
+            count: count || 1,
+            ruleLabel: t.blocked,
+            fixedFrac: frac(0, 1),
+            residueWeightFrac: frac(0, 1),
+            shareFrac: frac(0, 1),
+            perPersonFrac: frac(0, 1),
+            share: 0,
+            perPersonShare: 0,
+            isFixed: false,
+            isAsaba: false,
+            isSpouse: false,
+            isBaytAlMal: false,
+            isBlocked: true,
+            isExhausted: false,
+            blockedBy
+          });
+        }
 
-    function renderQuranAndMath(calc) {
-      const lang = state.lang;
-      const t = I18N[lang];
-      const stepsEl = document.getElementById('math-steps');
-      const versesEl = document.getElementById('quran-verses');
-      stepsEl.replaceChildren();
-      versesEl.replaceChildren();
+        // 1. Spouse
+        let spouseFrac = frac(0, 1);
+        if (spouse === 'husband') {
+          spouseFrac = hasAnyDescendant ? frac(1, 4) : frac(1, 2);
+          pushActive({
+            key: 'spouse',
+            name: t.lblHusband,
+            count: 1,
+            ruleLabel: `${fmtFrac(spouseFrac, lang)} (${t.ruleFixed})`,
+            fixedFrac: spouseFrac,
+            isSpouse: true
+          });
+        } else if (spouse === 'wife') {
+          spouseFrac = hasAnyDescendant ? frac(1, 8) : frac(1, 4);
+          pushActive({
+            key: 'spouse',
+            name: wives > 1 ? fmtCountLabel(t.lblWife, wives, lang, true) : t.lblWife,
+            count: wives,
+            ruleLabel: `${fmtFrac(spouseFrac, lang)} (${t.ruleFixed})`,
+            fixedFrac: spouseFrac,
+            isSpouse: true
+          });
+        }
 
-      const addStep = (text) => {
-        const div = document.createElement('div');
-        div.className = 'math-step';
-        div.textContent = text;
-        stepsEl.appendChild(div);
-      };
+        // Umariyatayn applies strictly with Father (not Grandfather in Hanafi fiqh)
+        const isUmariyatayn = !hasAnyDescendant && totalSiblings < 2 && father && mother && spouse !== 'none';
 
-      addStep(`${t.mathStep1} ${fmtMoney(state.totalEstate, lang)}`);
-      addStep(`${t.mathStep2} ${localizeDigits((calc.fixedSum * 100).toFixed(1), lang)}%`);
-      if (calc.adjustmentType === 'awl') addStep(t.mathStep3Awl);
-      else if (calc.adjustmentType === 'radd') addStep(t.mathStep3Radd);
-      else addStep(`${t.mathStep3Asaba} ${localizeDigits((calc.residueBefore * 100).toFixed(1), lang)}% (${fmtMoney(calc.residueBefore * state.totalEstate, lang)})`);
+        // 2. Mother
+        if (mother) {
+          let mFrac;
+          let mRule;
+          if (isUmariyatayn) {
+            mFrac = fMul(fSub(frac(1, 1), spouseFrac), frac(1, 3));
+            mRule = t.remThird;
+          } else if (hasAnyDescendant || totalSiblings >= 2) {
+            mFrac = frac(1, 6);
+            mRule = `${fmtFrac(mFrac, lang)} (${t.ruleFixed})`;
+          } else {
+            mFrac = frac(1, 3);
+            mRule = `${fmtFrac(mFrac, lang)} (${t.ruleFixed})`;
+          }
+          pushActive({
+            key: 'mother',
+            name: t.lblMother,
+            count: 1,
+            ruleLabel: mRule,
+            fixedFrac: mFrac
+          });
+        }
 
-      const active = calc.rows.filter(r => !r.isBlocked);
-      const summaryLines = active.map(r => `${r.name}: ${localizeDigits((r.share * 100).toFixed(1), lang)}% × ${fmtMoney(state.totalEstate, lang)} = ${fmtMoney(r.share * state.totalEstate, lang)}`);
-      if (summaryLines.length > 0) addStep(`${t.mathFinal} ${summaryLines.join(' | ')}`);
+        // 3. Grandmothers (Maternal & Paternal)
+        const matGmEligible = maternalGrandmother && !mother;
+        const patGmEligible = paternalGrandmother && !mother && !father;
+        const bothGmEligible = matGmEligible && patGmEligible;
 
-      QURAN_REFS.forEach(item => {
-        const box = document.createElement('div');
-        box.className = 'ayah-box';
-        const ref = document.createElement('div');
-        ref.className = 'ayah-ref';
-        ref.textContent = item.ref[lang];
-        const ar = document.createElement('div');
-        ar.className = 'ayah-ar';
-        ar.textContent = item.ar;
-        const tr = document.createElement('div');
-        tr.className = 'ayah-tr';
-        tr.textContent = item.tr[lang];
-        const math = document.createElement('div');
-        math.className = 'ayah-math';
-        math.textContent = item.math[lang];
-        box.append(ref, ar, tr, math);
-        versesEl.appendChild(box);
-      });
-    }
+        if (maternalGrandmother) {
+          if (mother) {
+            pushBlocked('maternalGrandmother', t.lblMaternalGm, 1, 'mother');
+          } else {
+            const gmFrac = bothGmEligible ? frac(1, 12) : frac(1, 6);
+            pushActive({
+              key: 'maternalGrandmother',
+              name: t.lblMaternalGm,
+              count: 1,
+              ruleLabel: bothGmEligible ? t.gmShared : `${fmtFrac(gmFrac, lang)} (${t.ruleFixed})`,
+              fixedFrac: gmFrac
+            });
+          }
+        }
+        if (paternalGrandmother) {
+          if (mother) {
+            pushBlocked('paternalGrandmother', t.lblPaternalGm, 1, 'mother');
+          } else if (father) {
+            pushBlocked('paternalGrandmother', t.lblPaternalGm, 1, 'father');
+          } else {
+            const gmFrac = bothGmEligible ? frac(1, 12) : frac(1, 6);
+            pushActive({
+              key: 'paternalGrandmother',
+              name: t.lblPaternalGm,
+              count: 1,
+              ruleLabel: bothGmEligible ? t.gmShared : `${fmtFrac(gmFrac, lang)} (${t.ruleFixed})`,
+              fixedFrac: gmFrac
+            });
+          }
+        }
 
-    function render() {
-      applyLanguage();
-      const lang = state.lang;
-      const t = I18N[lang];
+        // 4. Father & Paternal Grandfather
+        if (father) {
+          if (hasMaleDescendant) {
+            pushActive({
+              key: 'father',
+              name: t.lblFather,
+              count: 1,
+              ruleLabel: `${fmtFrac(frac(1, 6), lang)} (${t.ruleFixed})`,
+              fixedFrac: frac(1, 6)
+            });
+          } else if (hasFemaleDescendant) {
+            pushActive({
+              key: 'father',
+              name: t.lblFather,
+              count: 1,
+              ruleLabel: t.fatherAsaba,
+              fixedFrac: frac(1, 6),
+              residueWeightFrac: frac(1, 1)
+            });
+          } else {
+            pushActive({
+              key: 'father',
+              name: t.lblFather,
+              count: 1,
+              ruleLabel: t.asaba,
+              residueWeightFrac: frac(1, 1)
+            });
+          }
+        }
 
-      state.sons = parseInt(document.getElementById('in-sons').value, 10);
-      state.daughters = parseInt(document.getElementById('in-daughters').value, 10);
-      state.brotherCount = parseInt(document.getElementById('in-brothers').value, 10);
-      state.sisterCount = parseInt(document.getElementById('in-sisters').value, 10);
+        if (grandfather) {
+          if (father) {
+            pushBlocked('grandfather', t.lblGrandfather, 1, 'father');
+          } else if (hasMaleDescendant) {
+            pushActive({
+              key: 'grandfather',
+              name: t.lblGrandfather,
+              count: 1,
+              ruleLabel: `${fmtFrac(frac(1, 6), lang)} (${t.ruleFixed})`,
+              fixedFrac: frac(1, 6)
+            });
+          } else if (hasFemaleDescendant) {
+            pushActive({
+              key: 'grandfather',
+              name: t.lblGrandfather,
+              count: 1,
+              ruleLabel: t.fatherAsaba,
+              fixedFrac: frac(1, 6),
+              residueWeightFrac: frac(1, 1)
+            });
+          } else {
+            pushActive({
+              key: 'grandfather',
+              name: t.lblGrandfather,
+              count: 1,
+              ruleLabel: t.asaba,
+              residueWeightFrac: frac(1, 1)
+            });
+          }
+        }
 
-      const lakhVal = (state.totalEstate / 100000).toFixed(1).replace(/\.0$/, '');
-      document.getElementById('val-estate').textContent = `${localizeDigits(lakhVal, lang)} ${t.unitLakh}`;
-      const pSuffix = t.unitPerson ? ` ${t.unitPerson}` : '';
-      document.getElementById('val-sons').textContent = `${localizeDigits(state.sons, lang)}${pSuffix}`;
-      document.getElementById('val-daughters').textContent = `${localizeDigits(state.daughters, lang)}${pSuffix}`;
-      document.getElementById('val-brothers').textContent = `${localizeDigits(state.brotherCount, lang)}${pSuffix}`;
-      document.getElementById('val-sisters').textContent = `${localizeDigits(state.sisterCount, lang)}${pSuffix}`;
-      document.getElementById('kpi-estate').textContent = fmtMoney(state.totalEstate, lang);
+        // 5. Sons & Daughters
+        if (sons > 0) {
+          const units = 2 * sons + daughters;
+          pushActive({
+            key: 'sons',
+            name: fmtCountLabel(t.lblSon, sons, lang, true),
+            count: sons,
+            ruleLabel: daughters > 0 ? t.asaba2 : t.asaba,
+            residueWeightFrac: frac(2 * sons, units)
+          });
+          if (daughters > 0) {
+            pushActive({
+              key: 'daughters',
+              name: fmtCountLabel(t.lblDaughter, daughters, lang, true),
+              count: daughters,
+              ruleLabel: t.asaba1,
+              residueWeightFrac: frac(daughters, units)
+            });
+          }
+        } else if (daughters > 0) {
+          const dFrac = daughters === 1 ? frac(1, 2) : frac(2, 3);
+          pushActive({
+            key: 'daughters',
+            name: fmtCountLabel(t.lblDaughter, daughters, lang, true),
+            count: daughters,
+            ruleLabel: `${fmtFrac(dFrac, lang)} (${t.ruleFixed})`,
+            fixedFrac: dFrac
+          });
+        }
 
-      const calc = calculateFaraid();
-      document.getElementById('kpi-mode').textContent = calc.modeLabel;
-      document.getElementById('kpi-base').textContent = calc.baseLabel;
+        // 6. Son's Sons & Son's Daughters
+        if (grandsons > 0 || granddaughters > 0) {
+          if (sons > 0) {
+            if (grandsons > 0) pushBlocked('grandsons', fmtCountLabel(t.lblGrandson, grandsons, lang, true), grandsons, 'sons');
+            if (granddaughters > 0) pushBlocked('granddaughters', fmtCountLabel(t.lblGranddaughter, granddaughters, lang, true), granddaughters, 'sons');
+          } else if (grandsons > 0) {
+            const gcUnits = 2 * grandsons + granddaughters;
+            pushActive({
+              key: 'grandsons',
+              name: fmtCountLabel(t.lblGrandson, grandsons, lang, true),
+              count: grandsons,
+              ruleLabel: granddaughters > 0 ? t.asaba2 : t.asaba,
+              residueWeightFrac: frac(2 * grandsons, gcUnits)
+            });
+            if (granddaughters > 0) {
+              pushActive({
+                key: 'granddaughters',
+                name: fmtCountLabel(t.lblGranddaughter, granddaughters, lang, true),
+                count: granddaughters,
+                ruleLabel: t.asaba1,
+                residueWeightFrac: frac(granddaughters, gcUnits)
+              });
+            }
+          } else if (granddaughters > 0) {
+            if (daughters >= 2) {
+              pushBlocked('granddaughters', fmtCountLabel(t.lblGranddaughter, granddaughters, lang, true), granddaughters, 'twoDaughters');
+            } else if (daughters === 1) {
+              pushActive({
+                key: 'granddaughters',
+                name: fmtCountLabel(t.lblGranddaughter, granddaughters, lang, true),
+                count: granddaughters,
+                ruleLabel: t.takmilah,
+                fixedFrac: frac(1, 6)
+              });
+            } else {
+              const gdFrac = granddaughters === 1 ? frac(1, 2) : frac(2, 3);
+              pushActive({
+                key: 'granddaughters',
+                name: fmtCountLabel(t.lblGranddaughter, granddaughters, lang, true),
+                count: granddaughters,
+                ruleLabel: `${fmtFrac(gdFrac, lang)} (${t.ruleFixed})`,
+                fixedFrac: gdFrac
+              });
+            }
+          }
+        }
 
-      const barEl = document.getElementById('split-bar');
-      const bodyEl = document.getElementById('result-body');
-      barEl.replaceChildren();
-      bodyEl.replaceChildren();
+        // 7. Maternal / Uterine Siblings (Quran 4:12)
+        if (uCnt > 0) {
+          const uBlocker = sons > 0 ? 'sons'
+            : daughters > 0 ? 'daughters'
+            : grandsons > 0 ? 'grandsons'
+            : granddaughters > 0 ? 'granddaughters'
+            : father ? 'father'
+            : grandfather ? 'grandfather'
+            : null;
+          if (uBlocker) {
+            pushBlocked('uterineSiblings', fmtCountLabel(t.lblUSibling, uCnt, lang, true), uCnt, uBlocker);
+          } else {
+            const uFrac = uCnt === 1 ? frac(1, 6) : frac(1, 3);
+            pushActive({
+              key: 'uterineSiblings',
+              name: fmtCountLabel(t.lblUSibling, uCnt, lang, true),
+              count: uCnt,
+              ruleLabel: uCnt === 1 ? `${fmtFrac(uFrac, lang)} (${t.ruleFixed})` : t.uterineEq,
+              fixedFrac: uFrac
+            });
+          }
+        }
 
-      if (calc.rows.length === 0) {
-        const tr = document.createElement('tr');
-        const td = document.createElement('td');
-        td.colSpan = 4;
-        td.textContent = t.emptyMsg;
-        tr.appendChild(td);
-        bodyEl.appendChild(tr);
-      } else {
-        let colorIdx = 0;
-        calc.rows.forEach(r => {
-          const tr = document.createElement('tr');
-          if (r.isBlocked) {
-            tr.className = 'muted-row';
-            const tdName = document.createElement('td'); tdName.textContent = r.name;
-            const tdFrac = document.createElement('td'); tdFrac.textContent = r.fixedLabel;
-            const tdPct = document.createElement('td'); tdPct.className = 'num-cell'; tdPct.textContent = localizeDigits('0%', lang);
-            const tdAmt = document.createElement('td'); tdAmt.className = 'num-cell'; tdAmt.textContent = fmtMoney(0, lang);
-            tr.append(tdName, tdFrac, tdPct, tdAmt);
-            bodyEl.appendChild(tr);
+        // 8. Full Siblings (Quran 4:176)
+        let fullSisterIsAsabaMaalGhayr = false;
+        const fullSibBlocker = sons > 0 ? 'sons'
+          : grandsons > 0 ? 'grandsons'
+          : father ? 'father'
+          : grandfather ? 'grandfather'
+          : null;
+
+        if (bCnt > 0 || sCnt > 0) {
+          if (fullSibBlocker) {
+            if (bCnt > 0) pushBlocked('brothers', fmtCountLabel(t.lblBrother, bCnt, lang, true), bCnt, fullSibBlocker);
+            if (sCnt > 0) pushBlocked('sisters', fmtCountLabel(t.lblSister, sCnt, lang, true), sCnt, fullSibBlocker);
+          } else if (bCnt > 0) {
+            const fsUnits = 2 * bCnt + sCnt;
+            pushActive({
+              key: 'brothers',
+              name: fmtCountLabel(t.lblBrother, bCnt, lang, true),
+              count: bCnt,
+              ruleLabel: sCnt > 0 ? t.asaba21 : t.asaba,
+              residueWeightFrac: frac(2 * bCnt, fsUnits)
+            });
+            if (sCnt > 0) {
+              pushActive({
+                key: 'sisters',
+                name: fmtCountLabel(t.lblSister, sCnt, lang, true),
+                count: sCnt,
+                ruleLabel: t.asaba21,
+                residueWeightFrac: frac(sCnt, fsUnits)
+              });
+            }
+          } else if (sCnt > 0) {
+            if (hasFemaleDescendant) {
+              fullSisterIsAsabaMaalGhayr = true;
+              pushActive({
+                key: 'sisters',
+                name: fmtCountLabel(t.lblSister, sCnt, lang, true),
+                count: sCnt,
+                ruleLabel: t.asabaMaal,
+                residueWeightFrac: frac(1, 1)
+              });
+            } else {
+              const sFrac = sCnt === 1 ? frac(1, 2) : frac(2, 3);
+              pushActive({
+                key: 'sisters',
+                name: fmtCountLabel(t.lblSister, sCnt, lang, true),
+                count: sCnt,
+                ruleLabel: `${fmtFrac(sFrac, lang)} (${t.ruleFixed})`,
+                fixedFrac: sFrac
+              });
+            }
+          }
+        }
+
+        // 9. Consanguine (Paternal Half) Siblings
+        if (cbCnt > 0 || csCnt > 0) {
+          const consBlocker = fullSibBlocker
+            || (bCnt > 0 ? 'brothers' : null)
+            || (fullSisterIsAsabaMaalGhayr ? 'sisterMaalGhayr' : null);
+
+          if (consBlocker) {
+            if (cbCnt > 0) pushBlocked('consanguineBrothers', fmtCountLabel(t.lblCBrother, cbCnt, lang, true), cbCnt, consBlocker);
+            if (csCnt > 0) pushBlocked('consanguineSisters', fmtCountLabel(t.lblCSister, csCnt, lang, true), csCnt, consBlocker);
+          } else if (cbCnt > 0) {
+            const csUnits = 2 * cbCnt + csCnt;
+            pushActive({
+              key: 'consanguineBrothers',
+              name: fmtCountLabel(t.lblCBrother, cbCnt, lang, true),
+              count: cbCnt,
+              ruleLabel: csCnt > 0 ? t.asaba21 : t.asaba,
+              residueWeightFrac: frac(2 * cbCnt, csUnits)
+            });
+            if (csCnt > 0) {
+              pushActive({
+                key: 'consanguineSisters',
+                name: fmtCountLabel(t.lblCSister, csCnt, lang, true),
+                count: csCnt,
+                ruleLabel: t.asaba21,
+                residueWeightFrac: frac(csCnt, csUnits)
+              });
+            }
+          } else if (csCnt > 0) {
+            if (sCnt >= 2) {
+              pushBlocked('consanguineSisters', fmtCountLabel(t.lblCSister, csCnt, lang, true), csCnt, 'twoFullSisters');
+            } else if (sCnt === 1) {
+              pushActive({
+                key: 'consanguineSisters',
+                name: fmtCountLabel(t.lblCSister, csCnt, lang, true),
+                count: csCnt,
+                ruleLabel: t.takmilah,
+                fixedFrac: frac(1, 6)
+              });
+            } else if (hasFemaleDescendant) {
+              pushActive({
+                key: 'consanguineSisters',
+                name: fmtCountLabel(t.lblCSister, csCnt, lang, true),
+                count: csCnt,
+                ruleLabel: t.asabaMaal,
+                residueWeightFrac: frac(1, 1)
+              });
+            } else {
+              const csFrac = csCnt === 1 ? frac(1, 2) : frac(2, 3);
+              pushActive({
+                key: 'consanguineSisters',
+                name: fmtCountLabel(t.lblCSister, csCnt, lang, true),
+                count: csCnt,
+                ruleLabel: `${fmtFrac(csFrac, lang)} (${t.ruleFixed})`,
+                fixedFrac: csFrac
+              });
+            }
+          }
+        }
+
+        // Classical initial base denominator (Asl al-Mas'alah)
+        const nonBlocked = rows.filter((r) => !r.isBlocked);
+        let aslBase = 1;
+        nonBlocked.forEach((r) => {
+          if (r.fixedFrac.n > 0) aslBase = lcm(aslBase, r.fixedFrac.d);
+        });
+        if (fixedSum.n === 0 && nonBlocked.length > 0) {
+          nonBlocked.forEach((r) => {
+            if (r.residueWeightFrac.n > 0) aslBase = lcm(aslBase, r.residueWeightFrac.d);
+          });
+        }
+
+        let modeLabel = nonBlocked.length === 0 ? t.modeNone : t.modeAsaba;
+        let baseLabel = isUmariyatayn ? t.baseUmariyatayn : t.baseNormal;
+        let adjustmentType = 'normal';
+        const cmpFixedToOne = fCmp(fixedSum, frac(1, 1));
+        const residueBeforeFrac = cmpFixedToOne < 0 ? fSub(frac(1, 1), fixedSum) : frac(0, 1);
+        const asabaRows = nonBlocked.filter((r) => r.residueWeightFrac.n > 0);
+        const isSpouseOnlyScenario = nonBlocked.length === 1 && nonBlocked[0].isSpouse;
+
+        if (nonBlocked.length > 0) {
+          if (cmpFixedToOne > 0) {
+            // Awl
+            adjustmentType = 'awl';
+            modeLabel = t.modeAwl;
+            baseLabel = t.baseAwl;
+            nonBlocked.forEach((r) => {
+              if (r.fixedFrac.n > 0) {
+                r.shareFrac = fDiv(r.fixedFrac, fixedSum);
+              } else {
+                r.shareFrac = frac(0, 1);
+                r.isExhausted = true;
+              }
+            });
+          } else if (cmpFixedToOne === 0) {
+            // Exact 100% consumed by fixed shares
+            adjustmentType = 'exact';
+            modeLabel = t.modeFixed;
+            nonBlocked.forEach((r) => {
+              r.shareFrac = r.fixedFrac;
+              if (r.fixedFrac.n === 0 && r.residueWeightFrac.n > 0) {
+                r.isExhausted = true;
+              }
+            });
+          } else if (asabaRows.length > 0) {
+            // Standard Fixed + Asaba or Pure Asaba
+            adjustmentType = isUmariyatayn ? 'umariyatayn' : 'asaba';
+            modeLabel = fixedSum.n > 0 ? t.modeFixedAsaba : t.modeAsaba;
+            nonBlocked.forEach((r) => {
+              const resPart = r.residueWeightFrac.n > 0 ? fMul(residueBeforeFrac, r.residueWeightFrac) : frac(0, 1);
+              r.shareFrac = fAdd(r.fixedFrac, resPart);
+            });
+          } else {
+            // Residue > 0 and NO Asaba -> Radd or Spouse-Only
+            const raddEligible = nonBlocked.filter((r) => !r.isSpouse && r.fixedFrac.n > 0);
+            if (raddEligible.length > 0) {
+              adjustmentType = 'radd';
+              modeLabel = t.modeRadd;
+              baseLabel = t.baseRadd;
+              const eligibleSum = raddEligible.reduce((acc, r) => fAdd(acc, r.fixedFrac), frac(0, 1));
+              nonBlocked.forEach((r) => {
+                if (!r.isSpouse && r.fixedFrac.n > 0) {
+                  const bonus = fMul(residueBeforeFrac, fDiv(r.fixedFrac, eligibleSum));
+                  r.shareFrac = fAdd(r.fixedFrac, bonus);
+                } else {
+                  r.shareFrac = r.fixedFrac;
+                }
+              });
+            } else if (isSpouseOnlyScenario) {
+              modeLabel = t.modeSpouseOnly;
+              if (spouseRadd) {
+                adjustmentType = 'spouse_radd';
+                baseLabel = t.baseSpouseRadd;
+                nonBlocked[0].shareFrac = frac(1, 1);
+                nonBlocked[0].ruleLabel = t.spouseRaddRule;
+              } else {
+                adjustmentType = 'bayt';
+                baseLabel = t.baseBayt;
+                nonBlocked[0].shareFrac = nonBlocked[0].fixedFrac;
+                rows.push({
+                  key: 'bayt-al-mal',
+                  name: t.lblBaytAlMal,
+                  count: 1,
+                  ruleLabel: t.baytRule,
+                  fixedFrac: frac(0, 1),
+                  residueWeightFrac: frac(0, 1),
+                  shareFrac: residueBeforeFrac,
+                  perPersonFrac: residueBeforeFrac,
+                  share: fToNum(residueBeforeFrac),
+                  perPersonShare: fToNum(residueBeforeFrac),
+                  isFixed: false,
+                  isAsaba: false,
+                  isSpouse: false,
+                  isBaytAlMal: true,
+                  isBlocked: false,
+                  isExhausted: false,
+                  blockedBy: null
+                });
+              }
+            }
+          }
+        }
+
+        // Compute per-person fractions, floating shares, finalBase, tashihBase, and total distributed sum
+        let distributedSum = frac(0, 1);
+        let finalBase = 1;
+        let tashihBase = 1;
+
+        rows.forEach((r) => {
+          if (r.isBlocked || r.isExhausted) {
+            r.shareFrac = frac(0, 1);
+            r.perPersonFrac = frac(0, 1);
+            r.share = 0;
+            r.perPersonShare = 0;
             return;
           }
+          r.perPersonFrac = r.count > 1 ? fDiv(r.shareFrac, frac(r.count, 1)) : r.shareFrac;
+          r.share = fToNum(r.shareFrac);
+          r.perPersonShare = fToNum(r.perPersonFrac);
+          distributedSum = fAdd(distributedSum, r.shareFrac);
+          if (r.shareFrac.n > 0) {
+            finalBase = lcm(finalBase, r.shareFrac.d);
+            tashihBase = lcm(tashihBase, r.perPersonFrac.d);
+          }
+        });
 
-          const colorVar = CHART_VARS[colorIdx % CHART_VARS.length];
-          const fallback = CHART_FALLBACKS[colorIdx % CHART_FALLBACKS.length];
-          colorIdx += 1;
+        if (adjustmentType === 'awl') {
+          // Classical Awl base is the sum of initial numerators over aslBase
+          finalBase = Math.round((fixedSum.n * aslBase) / fixedSum.d);
+          tashihBase = lcm(finalBase, tashihBase);
+        } else if (adjustmentType === 'radd' && spouse === 'none') {
+          // Classical non-spouse Radd reduces base from aslBase to sum of fixed numerators over aslBase
+          finalBase = nonBlocked.reduce((acc, r) => acc + Math.round((r.fixedFrac.n * aslBase) / r.fixedFrac.d), 0) || finalBase;
+          tashihBase = lcm(finalBase, tashihBase);
+        }
 
-          const pct = r.share * 100;
-          const amount = r.share * state.totalEstate;
+        // Relevant Quranic verses for current selection
+        const relevantVerses = new Set();
+        if (sons > 0 || daughters > 0 || grandsons > 0 || granddaughters > 0 || father || mother || grandfather || maternalGrandmother || paternalGrandmother) {
+          relevantVerses.add('4:11');
+        }
+        if (spouse !== 'none' || uCnt > 0) {
+          relevantVerses.add('4:12');
+        }
+        if (bCnt > 0 || sCnt > 0 || cbCnt > 0 || csCnt > 0) {
+          relevantVerses.add('4:176');
+        }
 
-          const seg = document.createElement('div');
-          seg.className = 'split-seg';
-          seg.style.width = `${pct.toFixed(2)}%`;
-          seg.style.background = `var(${colorVar})`;
-          seg.style.color = contrastText(getCssVar(colorVar, fallback));
-          if (pct >= 11) seg.textContent = `${localizeDigits(Math.round(pct), lang)}%`;
-          barEl.appendChild(seg);
+        return {
+          rows,
+          modeLabel,
+          baseLabel,
+          isUmariyatayn,
+          isSpouseOnlyScenario,
+          fixedSumFrac: fixedSum,
+          fixedSum: fToNum(fixedSum),
+          residueBeforeFrac,
+          residueBefore: fToNum(residueBeforeFrac),
+          distributedSum,
+          aslBase,
+          finalBase,
+          tashihBase,
+          adjustmentType,
+          relevantVerses: Array.from(relevantVerses)
+        };
+      }
 
-          const tdName = document.createElement('td');
-          const dot = document.createElement('span');
-          dot.className = 'dot';
-          dot.style.background = `var(${colorVar})`;
-          tdName.append(dot, document.createTextNode(r.name));
+      // --- Live UI State ---
+      const state = {
+        lang: 'bn',
+        theme: 'auto',
+        currency: 'BDT',
+        tab: 'calc',
+        spouse: 'none',
+        wives: 1,
+        spouseRadd: false,
+        father: false,
+        mother: false,
+        grandfather: false,
+        maternalGrandmother: false,
+        paternalGrandmother: false,
+        sons: 0,
+        daughters: 1,
+        grandsons: 0,
+        granddaughters: 0,
+        brothers: 1,
+        sisters: 1,
+        consanguineBrothers: 0,
+        consanguineSisters: 0,
+        uterineSiblings: 0,
+        grossEstate: 1200000,
+        funeralCost: 0,
+        debtAmount: 0,
+        wasiyyahAmount: 0,
+        capWasiyyah: true
+      };
 
-          const tdFrac = document.createElement('td'); tdFrac.textContent = r.fixedLabel;
-          const tdPct = document.createElement('td'); tdPct.className = 'num-cell'; tdPct.textContent = `${localizeDigits(pct.toFixed(1), lang)}%`;
-          const tdAmt = document.createElement('td'); tdAmt.className = 'num-cell'; tdAmt.textContent = fmtMoney(amount, lang);
-          tr.append(tdName, tdFrac, tdPct, tdAmt);
-          bodyEl.appendChild(tr);
+      const STEPPER_KEYS = [
+        'wives', 'sons', 'daughters', 'brothers', 'sisters',
+        'grandsons', 'granddaughters', 'consanguineBrothers', 'consanguineSisters', 'uterineSiblings'
+      ];
+      const CHIP_KEYS = ['father', 'mother', 'grandfather', 'maternalGrandmother', 'paternalGrandmother'];
+
+      function encodeHashState() {
+        const p = new URLSearchParams();
+        p.set('l', state.lang);
+        p.set('c', state.currency);
+        p.set('e', String(Math.round(state.grossEstate)));
+        if (state.funeralCost > 0) p.set('fu', String(Math.round(state.funeralCost)));
+        if (state.debtAmount > 0) p.set('db', String(Math.round(state.debtAmount)));
+        if (state.wasiyyahAmount > 0) p.set('ws', String(Math.round(state.wasiyyahAmount)));
+        if (!state.capWasiyyah) p.set('cw', '0');
+        if (state.spouse !== 'none') p.set('sp', state.spouse);
+        if (state.spouse === 'wife' && state.wives > 1) p.set('wv', String(state.wives));
+        if (state.spouseRadd) p.set('sr', '1');
+        if (state.father) p.set('fa', '1');
+        if (state.mother) p.set('mo', '1');
+        if (state.grandfather) p.set('gf', '1');
+        if (state.maternalGrandmother) p.set('mgm', '1');
+        if (state.paternalGrandmother) p.set('pgm', '1');
+        if (state.sons > 0) p.set('so', String(state.sons));
+        if (state.daughters > 0) p.set('da', String(state.daughters));
+        if (state.brothers > 0) p.set('br', String(state.brothers));
+        if (state.sisters > 0) p.set('si', String(state.sisters));
+        if (state.grandsons > 0) p.set('gs', String(state.grandsons));
+        if (state.granddaughters > 0) p.set('gd', String(state.granddaughters));
+        if (state.consanguineBrothers > 0) p.set('cb', String(state.consanguineBrothers));
+        if (state.consanguineSisters > 0) p.set('cs', String(state.consanguineSisters));
+        if (state.uterineSiblings > 0) p.set('us', String(state.uterineSiblings));
+        return p.toString();
+      }
+
+      function loadHashState() {
+        const raw = (location.hash || '').replace(/^#/, '');
+        if (!raw || !raw.includes('=')) return;
+        const p = new URLSearchParams(raw);
+        if (p.get('l') && I18N[p.get('l')]) state.lang = p.get('l');
+        if (p.get('c') && CURRENCIES[p.get('c')]) state.currency = p.get('c');
+        if (p.has('e')) state.grossEstate = Math.max(0, Number(p.get('e')) || 0);
+        state.funeralCost = Math.max(0, Number(p.get('fu')) || 0);
+        state.debtAmount = Math.max(0, Number(p.get('db')) || 0);
+        state.wasiyyahAmount = Math.max(0, Number(p.get('ws')) || 0);
+        state.capWasiyyah = p.get('cw') !== '0';
+        state.spouse = (p.get('sp') === 'husband' || p.get('sp') === 'wife') ? p.get('sp') : 'none';
+        state.wives = Math.min(4, Math.max(1, Number(p.get('wv')) || 1));
+        state.spouseRadd = p.get('sr') === '1';
+        state.father = p.get('fa') === '1';
+        state.mother = p.get('mo') === '1';
+        state.grandfather = p.get('gf') === '1';
+        state.maternalGrandmother = p.get('mgm') === '1';
+        state.paternalGrandmother = p.get('pgm') === '1';
+        state.sons = Math.min(20, Math.max(0, Number(p.get('so')) || 0));
+        state.daughters = Math.min(20, Math.max(0, Number(p.get('da')) || 0));
+        state.brothers = Math.min(20, Math.max(0, Number(p.get('br')) || 0));
+        state.sisters = Math.min(20, Math.max(0, Number(p.get('si')) || 0));
+        state.grandsons = Math.min(20, Math.max(0, Number(p.get('gs')) || 0));
+        state.granddaughters = Math.min(20, Math.max(0, Number(p.get('gd')) || 0));
+        state.consanguineBrothers = Math.min(20, Math.max(0, Number(p.get('cb')) || 0));
+        state.consanguineSisters = Math.min(20, Math.max(0, Number(p.get('cs')) || 0));
+        state.uterineSiblings = Math.min(20, Math.max(0, Number(p.get('us')) || 0));
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('faraid_theme', theme); } catch (_) {}
+        document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+          const active = b.dataset.themeBtn === theme;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
       }
 
-      renderCharts(calc.rows.filter(r => !r.isBlocked));
-      renderQuranAndMath(calc);
-    }
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
 
-    document.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.tab = btn.dataset.tab;
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('is-active'));
-        document.getElementById(`tab-${state.tab}`).classList.add('is-active');
+      function formatBlockedReason(blockedBy, lang) {
+        if (!blockedBy) return '';
+        const t = I18N[lang];
+        const who = t[`blk_${blockedBy}`] || blockedBy;
+        return `${t.blockedByPrefix}${who}${t.blockedBySuffix}`;
+      }
+
+      function applyLanguage() {
+        const lang = state.lang;
+        const t = I18N[lang];
+        const dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', dir);
+
+        setText('app-title', t.title);
+        setText('app-subtitle', t.subtitle);
+        setText('theme-auto', t.themeAuto);
+        setText('theme-light', t.themeLight);
+        setText('theme-dark', t.themeDark);
+        setText('nav-calc', t.navCalc);
+        setText('nav-charts', t.navCharts);
+        setText('nav-quran', t.navQuran);
+        setText('lbl-kpi-estate', t.kpiEstate);
+        setText('lbl-kpi-mode', t.kpiMode);
+        setText('lbl-kpi-base', t.kpiBase);
+        setText('results-title', t.resultsTitle);
+        setText('lbl-copy-summary', t.copySummary);
+        setText('lbl-share-link', t.shareLink);
+        setText('lbl-print', t.printBtn);
+        setText('tbl-caption', t.tblCaption);
+        setText('th-heir', t.thHeir);
+        setText('th-rule', t.thRule);
+        setText('th-share', t.thShare);
+        setText('th-pct', t.thPct);
+        setText('th-amt', t.thAmt);
+        setText('lbl-spouse-policy', t.spousePolicyLbl);
+        setText('btn-pol-bayt', t.polBayt);
+        setText('btn-pol-radd', t.polRadd);
+        setText('lbl-presets', t.presetsLbl);
+        setText('pre-typical', t.preTypical);
+        setText('pre-awl', t.preAwl);
+        setText('pre-umar', t.preUmar);
+        setText('pre-radd', t.preRadd);
+        setText('pre-kalalah', t.preKalalah);
+        setText('pre-reset', t.preReset);
+        setText('lbl-estate-edit', t.estateEdit);
+        setText('lbl-deductions-summary', t.deductionsSummary);
+        setText('lbl-funeral', t.funeral);
+        setText('lbl-debt', t.debt);
+        setText('lbl-wasiyyah', t.wasiyyah);
+        setText('lbl-cap-wasiyyah', t.capWasiyyah);
+        setText('lbl-sec-immediate', t.secImmediate);
+        setText('btn-sp-none', t.spNone);
+        setText('btn-sp-husband', t.spHusband);
+        setText('btn-sp-wife', t.spWife);
+        setText('lbl-wives-count', t.wivesCount);
+        setText('chip-father', t.father);
+        setText('chip-mother', t.mother);
+        setText('lbl-sons', t.sons);
+        setText('lbl-daughters', t.daughters);
+        setText('lbl-brothers', t.brothers);
+        setText('lbl-sisters', t.sisters);
+        setText('lbl-extended-summary', t.extendedSummary);
+        setText('chip-grandfather', t.grandfather);
+        setText('chip-maternalGrandmother', t.maternalGrandmother);
+        setText('chip-paternalGrandmother', t.paternalGrandmother);
+        setText('lbl-grandsons', t.grandsons);
+        setText('lbl-granddaughters', t.granddaughters);
+        setText('lbl-cbrothers', t.cbrothers);
+        setText('lbl-csisters', t.csisters);
+        setText('lbl-usiblings', t.usiblings);
+        setText('chart-donut-title', t.chartDonutTitle);
+        setText('chart-bar-title', t.chartBarTitle);
+        setText('math-title', t.mathTitle);
+        setText('quran-title', t.quranTitle);
+        setText('disclaimer-text', t.disclaimer);
+
+        const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
+        const unitLabel = lang === 'bn' ? cur.unitBn : lang === 'ar' ? cur.unitAr : cur.unitEn;
+        document.querySelectorAll('[data-amt-mult]').forEach((btn) => {
+          const mult = Number(btn.dataset.amtMult);
+          btn.textContent = `${localizeDigits(mult, lang)} ${unitLabel}`;
+        });
+      }
+
+      function renderCharts(activeRows, netEstate) {
+        const lang = state.lang;
+        const t = I18N[lang];
+        const svg = document.getElementById('donut-svg');
+        const legend = document.getElementById('donut-legend');
+        const barChart = document.getElementById('bar-chart');
+        svg.replaceChildren();
+        legend.replaceChildren();
+        barChart.replaceChildren();
+
+        const cx = 110, cy = 110, r = 78, sw = 28;
+        const circ = 2 * Math.PI * r;
+
+        const bgCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        bgCircle.setAttribute('cx', cx);
+        bgCircle.setAttribute('cy', cy);
+        bgCircle.setAttribute('r', r);
+        bgCircle.setAttribute('fill', 'none');
+        bgCircle.setAttribute('stroke', 'var(--bg-subtle)');
+        bgCircle.setAttribute('stroke-width', sw);
+        svg.appendChild(bgCircle);
+
+        if (activeRows.length === 0) {
+          const emptyTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          emptyTxt.setAttribute('x', cx);
+          emptyTxt.setAttribute('y', cy + 5);
+          emptyTxt.setAttribute('text-anchor', 'middle');
+          emptyTxt.setAttribute('fill', 'var(--text-secondary)');
+          emptyTxt.setAttribute('font-size', '13');
+          emptyTxt.textContent = localizeDigits('0%', lang);
+          svg.appendChild(emptyTxt);
+
+          const emptyNote = document.createElement('div');
+          emptyNote.className = 'math-step';
+          emptyNote.textContent = t.emptyMsg;
+          barChart.appendChild(emptyNote);
+          return;
+        }
+
+        let offset = 0;
+        let totalPct = 0;
+        activeRows.forEach((row, idx) => {
+          const pal = CHART_PALETTE[idx % CHART_PALETTE.length];
+          const pct = row.share * 100;
+          totalPct += pct;
+          const dash = row.share * circ;
+          const amt = row.share * netEstate;
+
+          const arc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          arc.setAttribute('cx', cx);
+          arc.setAttribute('cy', cy);
+          arc.setAttribute('r', r);
+          arc.setAttribute('fill', 'none');
+          arc.setAttribute('stroke', `var(${pal.bg})`);
+          arc.setAttribute('stroke-width', sw);
+          arc.setAttribute('stroke-dasharray', `${dash} ${circ}`);
+          arc.setAttribute('stroke-dashoffset', -offset);
+          arc.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
+          svg.appendChild(arc);
+          offset += dash;
+
+          const item = document.createElement('div');
+          item.className = 'legend-item';
+          const left = document.createElement('span');
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.style.background = `var(${pal.bg})`;
+          left.append(dot, document.createTextNode(`${row.name} (${fmtFrac(row.shareFrac, lang)})`));
+          const right = document.createElement('span');
+          right.className = 'num-cell';
+          right.textContent = `${localizeDigits(pct.toFixed(1), lang)}% · ${fmtMoney(amt, lang, state.currency)}`;
+          item.append(left, right);
+          legend.appendChild(item);
+
+          const bRow = document.createElement('div');
+          bRow.className = 'bar-row';
+          const bHead = document.createElement('div');
+          bHead.className = 'bar-head';
+          const bName = document.createElement('span');
+          const perHeadTxt = row.count > 1
+            ? ` — ${t.eachLbl}: ${fmtMoney(row.perPersonShare * netEstate, lang, state.currency)}`
+            : '';
+          bName.textContent = `${row.name}${perHeadTxt}`;
+          const bVal = document.createElement('span');
+          bVal.className = 'num-cell';
+          bVal.textContent = `${fmtFrac(row.shareFrac, lang)} · ${localizeDigits(pct.toFixed(1), lang)}% (${fmtMoney(amt, lang, state.currency)})`;
+          bHead.append(bName, bVal);
+
+          const track = document.createElement('div');
+          track.className = 'bar-track';
+          const fill = document.createElement('div');
+          fill.className = 'bar-fill';
+          fill.style.width = `${Math.min(100, pct).toFixed(2)}%`;
+          fill.style.background = `var(${pal.bg})`;
+          track.appendChild(fill);
+
+          bRow.append(bHead, track);
+          barChart.appendChild(bRow);
+        });
+
+        const centerPct = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        centerPct.setAttribute('x', cx);
+        centerPct.setAttribute('y', cy - 2);
+        centerPct.setAttribute('text-anchor', 'middle');
+        centerPct.setAttribute('fill', 'var(--text-primary)');
+        centerPct.setAttribute('font-size', '15');
+        centerPct.setAttribute('font-weight', '700');
+        centerPct.textContent = `${localizeDigits(Math.round(totalPct), lang)}%`;
+        svg.appendChild(centerPct);
+
+        const centerAmt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        centerAmt.setAttribute('x', cx);
+        centerAmt.setAttribute('y', cy + 16);
+        centerAmt.setAttribute('text-anchor', 'middle');
+        centerAmt.setAttribute('fill', 'var(--text-secondary)');
+        centerAmt.setAttribute('font-size', '11');
+        centerAmt.setAttribute('font-weight', '600');
+        centerAmt.textContent = fmtMoney(netEstate, lang, state.currency);
+        svg.appendChild(centerAmt);
+      }
+
+      function renderQuranAndMath(calc, ded) {
+        const lang = state.lang;
+        const t = I18N[lang];
+        const cur = state.currency;
+        const stepsEl = document.getElementById('math-steps');
+        const versesEl = document.getElementById('quran-verses');
+        stepsEl.replaceChildren();
+        versesEl.replaceChildren();
+
+        const addStep = (text) => {
+          const div = document.createElement('div');
+          div.className = 'math-step';
+          div.textContent = text;
+          stepsEl.appendChild(div);
+        };
+
+        // Step 1: Net Estate & Deductions
+        if (ded.totalDeductions > 0) {
+          addStep(
+            `${t.mathStep1} ${fmtMoney(ded.grossEstate, lang, cur)} − (${t.funeral}: ${fmtMoney(ded.funeralCost, lang, cur)} + ${t.debt}: ${fmtMoney(ded.debtAmount, lang, cur)} + ${t.wasiyyah}: ${fmtMoney(ded.effectiveWasiyyah, lang, cur)}) = ${fmtMoney(ded.netEstate, lang, cur)}`
+          );
+        } else {
+          addStep(`${t.mathStep1} ${fmtMoney(ded.netEstate, lang, cur)}`);
+        }
+
+        const active = calc.rows.filter((r) => !r.isBlocked && !r.isExhausted);
+        if (active.length === 0) {
+          addStep(t.emptyMsg);
+        } else {
+          // Step 2: Fixed shares sum
+          const fixedParts = calc.rows
+            .filter((r) => !r.isBlocked && r.fixedFrac.n > 0)
+            .map((r) => `${r.name} (${fmtFrac(r.fixedFrac, lang)})`);
+          const fixedBreakdown = fixedParts.length > 0 ? `${fixedParts.join(' + ')} = ` : '';
+          addStep(
+            `${t.mathStep2} ${fixedBreakdown}${fmtFrac(calc.fixedSumFrac, lang)} (${localizeDigits((calc.fixedSum * 100).toFixed(1), lang)}%)`
+          );
+
+          // Step 3: Adjustment / Residue
+          if (calc.adjustmentType === 'awl') {
+            addStep(`${t.mathStep3Awl} (${localizeDigits(calc.aslBase, lang)} → ${localizeDigits(calc.finalBase, lang)})।`);
+          } else if (calc.adjustmentType === 'radd') {
+            addStep(t.mathStep3Radd);
+          } else if (calc.adjustmentType === 'bayt') {
+            addStep(`${t.mathStep3Bayt} ${fmtFrac(calc.residueBeforeFrac, lang)} (${fmtMoney(calc.residueBefore * ded.netEstate, lang, cur)})`);
+          } else if (calc.adjustmentType === 'spouse_radd') {
+            addStep(t.mathStep3SpouseRadd);
+          } else if (calc.adjustmentType === 'exact') {
+            addStep(t.mathStep3Exact);
+          } else {
+            addStep(
+              `${t.mathStep3Asaba} ${fmtFrac(calc.residueBeforeFrac, lang)} (${localizeDigits((calc.residueBefore * 100).toFixed(1), lang)}% · ${fmtMoney(calc.residueBefore * ded.netEstate, lang, cur)})`
+            );
+          }
+
+          // Blocked / Exhausted explanation
+          const inactive = calc.rows.filter((r) => r.isBlocked || r.isExhausted);
+          if (inactive.length > 0) {
+            const notes = inactive.map((r) => {
+              if (r.isBlocked) return `${r.name}: ${formatBlockedReason(r.blockedBy, lang)}`;
+              return `${r.name}: ${t.exhausted}`;
+            });
+            addStep(`${t.mathStepHajb} ${notes.join(' | ')}`);
+          }
+
+          // Final allocation formula
+          const summaryLines = active.map((r) => {
+            const groupAmt = fmtMoney(r.share * ded.netEstate, lang, cur);
+            const perHead = r.count > 1
+              ? ` (${t.eachLbl}: ${fmtFrac(r.perPersonFrac, lang)} = ${fmtMoney(r.perPersonShare * ded.netEstate, lang, cur)})`
+              : '';
+            return `${r.name}: ${fmtFrac(r.shareFrac, lang)} × ${fmtMoney(ded.netEstate, lang, cur)} = ${groupAmt}${perHead}`;
+          });
+          addStep(`${t.mathFinal} ${summaryLines.join(' | ')}`);
+        }
+
+        const relSet = new Set(calc.relevantVerses);
+        QURAN_REFS.forEach((item) => {
+          const isRel = relSet.has(item.id);
+          const box = document.createElement('div');
+          box.className = isRel ? 'ayah-box is-relevant' : 'ayah-box';
+
+          const head = document.createElement('div');
+          head.className = 'ayah-head';
+          const ref = document.createElement('div');
+          ref.className = 'ayah-ref';
+          ref.textContent = item.ref[lang];
+          head.appendChild(ref);
+
+          if (isRel) {
+            const badge = document.createElement('span');
+            badge.className = 'badge-pill';
+            badge.textContent = t.verseRelevant;
+            head.appendChild(badge);
+          }
+
+          const ar = document.createElement('div');
+          ar.className = 'ayah-ar';
+          ar.setAttribute('lang', 'ar');
+          ar.textContent = item.ar;
+
+          const tr = document.createElement('div');
+          tr.className = 'ayah-tr';
+          tr.textContent = item.tr[lang];
+
+          const math = document.createElement('div');
+          math.className = 'ayah-math';
+          math.textContent = item.math[lang];
+
+          box.append(head, ar, tr, math);
+          versesEl.appendChild(box);
+        });
+      }
+
+      function buildSummaryText(calc, ded) {
+        const lang = state.lang;
+        const t = I18N[lang];
+        const cur = state.currency;
+        const lines = [
+          `${t.title}`,
+          `${t.kpiEstate}: ${fmtMoney(ded.netEstate, lang, cur)} (${t.kpiMode}: ${calc.modeLabel}, ${t.kpiBase}: ${calc.baseLabel})`,
+          '----------------------------------------'
+        ];
+        if (ded.totalDeductions > 0) {
+          lines.push(`${t.grossSub} ${fmtMoney(ded.grossEstate, lang, cur)} | ${t.deductSub} ${fmtMoney(ded.totalDeductions, lang, cur)}`);
+        }
+        calc.rows.forEach((r) => {
+          if (r.isBlocked) {
+            lines.push(`• ${r.name}: ${formatBlockedReason(r.blockedBy, lang)} (0%)`);
+          } else if (r.isExhausted) {
+            lines.push(`• ${r.name}: ${t.exhausted} (0%)`);
+          } else {
+            const pct = localizeDigits((r.share * 100).toFixed(2), lang);
+            const amt = fmtMoney(r.share * ded.netEstate, lang, cur);
+            const each = r.count > 1 ? ` [${t.eachLbl}: ${fmtFrac(r.perPersonFrac, lang)} = ${fmtMoney(r.perPersonShare * ded.netEstate, lang, cur)}]` : '';
+            lines.push(`• ${r.name}: ${fmtFrac(r.shareFrac, lang)} (${pct}%) = ${amt}${each}`);
+          }
+        });
+        lines.push('----------------------------------------');
+        lines.push(t.disclaimer);
+        return lines.join('\n');
+      }
+
+      let lastCalc = null;
+      let lastDed = null;
+
+      function syncInputsFromState() {
+        const lang = state.lang;
+        const t = I18N[lang];
+
+        document.querySelectorAll('[data-lang]').forEach((b) => {
+          const active = b.dataset.lang === lang;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        const curSel = document.getElementById('sel-currency');
+        if (curSel) curSel.value = state.currency;
+
+        document.querySelectorAll('[data-spouse]').forEach((b) => {
+          const active = b.dataset.spouse === state.spouse;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        const wivesBox = document.getElementById('wives-stepper');
+        if (wivesBox) wivesBox.hidden = state.spouse !== 'wife';
+
+        document.querySelectorAll('[data-spouse-radd]').forEach((b) => {
+          const active = (b.dataset.spouseRadd === 'true') === state.spouseRadd;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        CHIP_KEYS.forEach((k) => {
+          const el = document.getElementById(`chip-${k}`);
+          if (el) {
+            el.classList.toggle('is-active', state[k]);
+            el.setAttribute('aria-pressed', String(state[k]));
+          }
+        });
+
+        STEPPER_KEYS.forEach((k) => {
+          const valEl = document.getElementById(`val-${k}`);
+          if (valEl) valEl.textContent = localizeDigits(state[k], lang);
+          const cardEl = document.getElementById(`card-${k}`);
+          if (cardEl) cardEl.classList.toggle('has-count', state[k] > 0);
+        });
+
+        document.querySelectorAll('[data-step-key]').forEach((btn) => {
+          const key = btn.dataset.stepKey;
+          const delta = Number(btn.dataset.delta);
+          const min = key === 'wives' ? 1 : 0;
+          const max = key === 'wives' ? 4 : 20;
+          btn.disabled = (delta < 0 && state[key] <= min) || (delta > 0 && state[key] >= max);
+        });
+
+        const chkCap = document.getElementById('chk-cap-wasiyyah');
+        if (chkCap) chkCap.checked = state.capWasiyyah;
+
+        const extCount = (state.grandfather ? 1 : 0)
+          + (state.maternalGrandmother ? 1 : 0)
+          + (state.paternalGrandmother ? 1 : 0)
+          + state.grandsons + state.granddaughters
+          + state.consanguineBrothers + state.consanguineSisters + state.uterineSiblings;
+        const extBadge = document.getElementById('badge-extended');
+        if (extBadge) {
+          extBadge.hidden = extCount === 0;
+          extBadge.textContent = `${localizeDigits(extCount, lang)} ${t.activeBadge}`;
+        }
+      }
+
+      function render() {
+        applyLanguage();
+        syncInputsFromState();
+
+        const lang = state.lang;
+        const t = I18N[lang];
+        const cur = state.currency;
+
+        const ded = calculateDeductions(state);
+        const calc = calculateFaraid(state);
+        lastCalc = calc;
+        lastDed = ded;
+
+        // KPIs
+        setText('kpi-estate', fmtMoney(ded.netEstate, lang, cur));
+        setText(
+          'kpi-estate-sub',
+          ded.totalDeductions > 0
+            ? `${t.grossSub} ${fmtMoney(ded.grossEstate, lang, cur)} − ${t.deductSub} ${fmtMoney(ded.totalDeductions, lang, cur)}`
+            : ''
+        );
+        setText('kpi-mode', calc.modeLabel);
+        const activeHeirGroups = calc.rows.filter((r) => !r.isBlocked && !r.isExhausted && !r.isBaytAlMal).length;
+        setText('kpi-mode-sub', activeHeirGroups > 0 ? `${localizeDigits(activeHeirGroups, lang)} ${t.thHeir}` : '');
+
+        setText('kpi-base', calc.baseLabel);
+        if (calc.rows.some((r) => !r.isBlocked && !r.isExhausted)) {
+          const baseTransition = calc.aslBase !== calc.finalBase
+            ? `${localizeDigits(calc.aslBase, lang)} → ${localizeDigits(calc.finalBase, lang)}`
+            : localizeDigits(calc.finalBase, lang);
+          const tashihPart = calc.tashihBase !== calc.finalBase
+            ? ` · ${t.tashihPrefix} ${localizeDigits(calc.tashihBase, lang)}`
+            : '';
+          setText('kpi-base-sub', `${t.baseSubPrefix} ${baseTransition}${tashihPart}`);
+        } else {
+          setText('kpi-base-sub', '');
+        }
+
+        // Deduction badge & alerts
+        const dedBadge = document.getElementById('badge-deductions');
+        if (dedBadge) {
+          dedBadge.hidden = ded.totalDeductions <= 0;
+          dedBadge.textContent = `−${fmtMoney(ded.totalDeductions, lang, cur)}`;
+        }
+        const alertEl = document.getElementById('deduction-alert');
+        if (alertEl) {
+          if (ded.insolvent) {
+            alertEl.hidden = false;
+            alertEl.textContent = t.insolventMsg;
+          } else if (ded.wasiyyahCapped) {
+            alertEl.hidden = false;
+            alertEl.textContent = `${t.wasiyyahCappedMsg} ${fmtMoney(ded.effectiveWasiyyah, lang, cur)}`;
+          } else {
+            alertEl.hidden = true;
+            alertEl.textContent = '';
+          }
+        }
+
+        // Spouse-only remainder policy toggle visibility
+        const polBar = document.getElementById('spouse-policy-bar');
+        if (polBar) polBar.hidden = !calc.isSpouseOnlyScenario;
+
+        // Live hints on stepper cards for blocked / exhausted heirs
+        const rowMap = new Map(calc.rows.map((r) => [r.key, r]));
+        ['sons', 'daughters', 'brothers', 'sisters', 'grandsons', 'granddaughters', 'consanguineBrothers', 'consanguineSisters', 'uterineSiblings'].forEach((k) => {
+          const hintEl = document.getElementById(`hint-${k}`);
+          if (!hintEl) return;
+          const r = rowMap.get(k);
+          if (!r) {
+            hintEl.textContent = '';
+          } else if (r.isBlocked) {
+            hintEl.textContent = t.blocked;
+          } else if (r.isExhausted) {
+            hintEl.textContent = t.exhausted;
+          } else {
+            hintEl.textContent = fmtFrac(r.shareFrac, lang);
+          }
+        });
+
+        // Split bar & results table
+        const barEl = document.getElementById('split-bar');
+        const bodyEl = document.getElementById('result-body');
+        barEl.replaceChildren();
+        bodyEl.replaceChildren();
+
+        const activeRows = calc.rows.filter((r) => !r.isBlocked && !r.isExhausted);
+        if (calc.rows.length === 0) {
+          const emptySeg = document.createElement('div');
+          emptySeg.className = 'split-empty';
+          emptySeg.textContent = t.emptyBarMsg;
+          barEl.appendChild(emptySeg);
+
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 5;
+          td.textContent = t.emptyMsg;
+          tr.appendChild(td);
+          bodyEl.appendChild(tr);
+        } else {
+          if (activeRows.length === 0) {
+            const emptySeg = document.createElement('div');
+            emptySeg.className = 'split-empty';
+            emptySeg.textContent = t.emptyBarMsg;
+            barEl.appendChild(emptySeg);
+          }
+
+          let colorIdx = 0;
+          calc.rows.forEach((r) => {
+            const tr = document.createElement('tr');
+
+            if (r.isBlocked || r.isExhausted) {
+              tr.className = 'muted-row';
+              const tdName = document.createElement('td');
+              const mainSpan = document.createElement('div');
+              mainSpan.className = 'heir-cell-main';
+              mainSpan.textContent = r.name;
+              tdName.appendChild(mainSpan);
+              if (r.isBlocked && r.blockedBy) {
+                const sub = document.createElement('span');
+                sub.className = 'sub-note';
+                sub.textContent = formatBlockedReason(r.blockedBy, lang);
+                tdName.appendChild(sub);
+              }
+
+              const tdRule = document.createElement('td');
+              tdRule.textContent = r.isBlocked ? t.blocked : t.exhausted;
+
+              const tdFrac = document.createElement('td');
+              tdFrac.className = 'num-cell';
+              tdFrac.textContent = localizeDigits('0', lang);
+
+              const tdPct = document.createElement('td');
+              tdPct.className = 'num-cell';
+              tdPct.textContent = localizeDigits('0%', lang);
+
+              const tdAmt = document.createElement('td');
+              tdAmt.className = 'num-cell';
+              tdAmt.textContent = fmtMoney(0, lang, cur);
+
+              tr.append(tdName, tdRule, tdFrac, tdPct, tdAmt);
+              bodyEl.appendChild(tr);
+              return;
+            }
+
+            const pal = CHART_PALETTE[colorIdx % CHART_PALETTE.length];
+            colorIdx += 1;
+
+            const pct = r.share * 100;
+            const amount = r.share * ded.netEstate;
+            const eachAmount = r.perPersonShare * ded.netEstate;
+
+            const seg = document.createElement('div');
+            seg.className = 'split-seg';
+            seg.style.width = `${pct.toFixed(3)}%`;
+            seg.style.background = `var(${pal.bg})`;
+            seg.style.color = `var(${pal.fg})`;
+            seg.title = `${r.name}: ${fmtFrac(r.shareFrac, lang)} (${localizeDigits(pct.toFixed(1), lang)}%)`;
+            if (pct >= 10) seg.textContent = `${localizeDigits(Math.round(pct), lang)}%`;
+            barEl.appendChild(seg);
+
+            const tdName = document.createElement('td');
+            const nameWrap = document.createElement('div');
+            nameWrap.className = 'heir-cell-main';
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            dot.style.background = `var(${pal.bg})`;
+            nameWrap.append(dot, document.createTextNode(r.name));
+            tdName.appendChild(nameWrap);
+
+            const tdRule = document.createElement('td');
+            tdRule.textContent = r.ruleLabel;
+
+            const tdFrac = document.createElement('td');
+            tdFrac.className = 'num-cell';
+            tdFrac.appendChild(document.createTextNode(fmtFrac(r.shareFrac, lang)));
+            if (r.count > 1) {
+              const subFrac = document.createElement('span');
+              subFrac.className = 'sub-note';
+              subFrac.textContent = `${t.eachLbl}: ${fmtFrac(r.perPersonFrac, lang)}`;
+              tdFrac.appendChild(subFrac);
+            }
+
+            const tdPct = document.createElement('td');
+            tdPct.className = 'num-cell';
+            tdPct.appendChild(document.createTextNode(`${localizeDigits(pct.toFixed(2).replace(/\.00$/, '.0'), lang)}%`));
+            if (r.count > 1) {
+              const subPct = document.createElement('span');
+              subPct.className = 'sub-note';
+              subPct.textContent = `${t.eachLbl}: ${localizeDigits((r.perPersonShare * 100).toFixed(2).replace(/\.00$/, '.0'), lang)}%`;
+              tdPct.appendChild(subPct);
+            }
+
+            const tdAmt = document.createElement('td');
+            tdAmt.className = 'num-cell';
+            const amtStrong = document.createElement('div');
+            amtStrong.style.fontWeight = '700';
+            amtStrong.textContent = fmtMoney(amount, lang, cur);
+            tdAmt.appendChild(amtStrong);
+            if (r.count > 1) {
+              const eachPill = document.createElement('span');
+              eachPill.className = 'per-person-pill';
+              eachPill.textContent = `${t.eachLbl}: ${fmtMoney(eachAmount, lang, cur)}`;
+              tdAmt.appendChild(eachPill);
+            }
+
+            tr.append(tdName, tdRule, tdFrac, tdPct, tdAmt);
+            bodyEl.appendChild(tr);
+          });
+        }
+
+        renderCharts(activeRows, ded.netEstate);
+        renderQuranAndMath(calc, ded);
+
+        try {
+          history.replaceState(null, '', `#${encodeHashState()}`);
+        } catch (_) {}
+      }
+
+      // --- Event Bindings ---
+      function activateTab(tabName, focusBtn = false) {
+        state.tab = tabName;
+        document.querySelectorAll('[data-tab]').forEach((b) => {
+          const active = b.dataset.tab === tabName;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+          b.tabIndex = active ? 0 : -1;
+          if (active && focusBtn && typeof b.focus === 'function') b.focus();
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('is-active', p.id === `tab-${tabName}`);
+        });
+      }
+
+      const tabButtons = Array.from(document.querySelectorAll('[data-tab]'));
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+        btn.addEventListener('keydown', (e) => {
+          const isRtl = state.lang === 'ar';
+          const nextKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+          const prevKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+          let targetIdx = -1;
+          if (e.key === nextKey) targetIdx = (idx + 1) % tabButtons.length;
+          else if (e.key === prevKey) targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === 'Home') targetIdx = 0;
+          else if (e.key === 'End') targetIdx = tabButtons.length - 1;
+          if (targetIdx !== -1) {
+            e.preventDefault();
+            activateTab(tabButtons[targetIdx].dataset.tab, true);
+          }
+        });
       });
-    });
 
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.lang = btn.dataset.lang;
-        render();
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn));
       });
-    });
 
-    document.querySelectorAll('[data-spouse]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-spouse]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.spouse = btn.dataset.spouse;
-        render();
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          render();
+        });
       });
-    });
 
-    function bindChip(id, key) {
-      const el = document.getElementById(id);
-      el.addEventListener('click', () => {
-        state[key] = !state[key];
-        el.classList.toggle('is-active', state[key]);
-        render();
+      const curSelect = document.getElementById('sel-currency');
+      if (curSelect) {
+        curSelect.addEventListener('change', () => {
+          state.currency = curSelect.value;
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-spouse]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.spouse = btn.dataset.spouse;
+          render();
+        });
       });
-    }
-    bindChip('chip-father', 'father');
-    bindChip('chip-mother', 'mother');
-    bindChip('chip-brother', 'brother');
-    bindChip('chip-sister', 'sister');
 
-    const estateNumEl = document.getElementById('in-estate-num');
-    const estateSliderEl = document.getElementById('in-estate');
+      document.querySelectorAll('[data-spouse-radd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.spouseRadd = btn.dataset.spouseRadd === 'true';
+          render();
+        });
+      });
 
-    estateSliderEl.addEventListener('input', () => {
-      state.totalEstate = parseInt(estateSliderEl.value, 10) * 100000;
-      estateNumEl.value = state.totalEstate;
+      CHIP_KEYS.forEach((key) => {
+        const el = document.getElementById(`chip-${key}`);
+        if (el) {
+          el.addEventListener('click', () => {
+            state[key] = !state[key];
+            render();
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-step-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.stepKey;
+          const delta = Number(btn.dataset.delta);
+          const min = key === 'wives' ? 1 : 0;
+          const max = key === 'wives' ? 4 : 20;
+          state[key] = Math.min(max, Math.max(min, state[key] + delta));
+          render();
+        });
+      });
+
+      const estateNumEl = document.getElementById('in-estate-num');
+      const estateSliderEl = document.getElementById('in-estate');
+      const funeralEl = document.getElementById('in-funeral');
+      const debtEl = document.getElementById('in-debt');
+      const wasiyyahEl = document.getElementById('in-wasiyyah');
+      const capWasiyyahEl = document.getElementById('chk-cap-wasiyyah');
+
+      if (estateSliderEl) {
+        estateSliderEl.addEventListener('input', () => {
+          const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
+          state.grossEstate = parseInt(estateSliderEl.value, 10) * cur.unitMult;
+          if (estateNumEl) estateNumEl.value = String(state.grossEstate);
+          render();
+        });
+      }
+
+      if (estateNumEl) {
+        estateNumEl.addEventListener('input', () => {
+          state.grossEstate = parseLocalizedNumber(estateNumEl.value);
+          const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
+          if (estateSliderEl) {
+            estateSliderEl.value = String(Math.min(100, Math.max(0, Math.round(state.grossEstate / cur.unitMult))));
+          }
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-amt-mult]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
+          const mult = Number(btn.dataset.amtMult);
+          state.grossEstate = mult * cur.unitMult;
+          if (estateNumEl) estateNumEl.value = String(state.grossEstate);
+          if (estateSliderEl) estateSliderEl.value = String(Math.min(100, mult));
+          render();
+        });
+      });
+
+      if (funeralEl) {
+        funeralEl.addEventListener('input', () => {
+          state.funeralCost = parseLocalizedNumber(funeralEl.value);
+          render();
+        });
+      }
+      if (debtEl) {
+        debtEl.addEventListener('input', () => {
+          state.debtAmount = parseLocalizedNumber(debtEl.value);
+          render();
+        });
+      }
+      if (wasiyyahEl) {
+        wasiyyahEl.addEventListener('input', () => {
+          state.wasiyyahAmount = parseLocalizedNumber(wasiyyahEl.value);
+          render();
+        });
+      }
+      if (capWasiyyahEl) {
+        capWasiyyahEl.addEventListener('change', () => {
+          state.capWasiyyah = capWasiyyahEl.checked;
+          render();
+        });
+      }
+
+      // Quick Scenario Presets
+      function resetHeirsOnly() {
+        state.spouse = 'none';
+        state.wives = 1;
+        state.spouseRadd = false;
+        CHIP_KEYS.forEach((k) => { state[k] = false; });
+        STEPPER_KEYS.forEach((k) => { state[k] = k === 'wives' ? 1 : 0; });
+      }
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          resetHeirsOnly();
+          if (p === 'typical') {
+            state.spouse = 'wife';
+            state.father = true;
+            state.mother = true;
+            state.sons = 1;
+            state.daughters = 1;
+          } else if (p === 'minbariyyah') {
+            state.spouse = 'wife';
+            state.father = true;
+            state.mother = true;
+            state.daughters = 2;
+          } else if (p === 'umariyatayn') {
+            state.spouse = 'wife';
+            state.father = true;
+            state.mother = true;
+          } else if (p === 'radd') {
+            state.spouse = 'wife';
+            state.mother = true;
+            state.daughters = 1;
+          } else if (p === 'kalalah') {
+            state.spouse = 'husband';
+            state.sisters = 1;
+            state.consanguineSisters = 1;
+            const extDrawer = document.getElementById('details-extended');
+            if (extDrawer) extDrawer.open = true;
+          }
+          render();
+        });
+      });
+
+      function flashButtonFeedback(btnId, spanId, tempText, restoreKey) {
+        const btn = document.getElementById(btnId);
+        const span = document.getElementById(spanId);
+        if (!btn || !span) return;
+        btn.classList.add('is-copied');
+        span.textContent = tempText;
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          span.textContent = I18N[state.lang][restoreKey];
+        }, 1800);
+      }
+
+      const btnCopySummary = document.getElementById('btn-copy-summary');
+      if (btnCopySummary) {
+        btnCopySummary.addEventListener('click', async () => {
+          if (!lastCalc || !lastDed) return;
+          const txt = buildSummaryText(lastCalc, lastDed);
+          try {
+            await navigator.clipboard.writeText(txt);
+            flashButtonFeedback('btn-copy-summary', 'lbl-copy-summary', I18N[state.lang].copied, 'copySummary');
+          } catch (_) {}
+        });
+      }
+
+      const btnShareLink = document.getElementById('btn-share-link');
+      if (btnShareLink) {
+        btnShareLink.addEventListener('click', async () => {
+          const url = `${location.href.split('#')[0]}#${encodeHashState()}`;
+          try {
+            await navigator.clipboard.writeText(url);
+            flashButtonFeedback('btn-share-link', 'lbl-share-link', I18N[state.lang].linkCopied, 'shareLink');
+          } catch (_) {}
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', () => {
+          if (typeof window.print === 'function') window.print();
+        });
+      }
+
+      // Initialize from saved theme & URL hash
+      try {
+        const savedTheme = localStorage.getItem('faraid_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') {
+          applyTheme(savedTheme);
+        }
+      } catch (_) {}
+      loadHashState();
+      if (estateNumEl) estateNumEl.value = String(state.grossEstate);
+      if (funeralEl) funeralEl.value = String(state.funeralCost);
+      if (debtEl) debtEl.value = String(state.debtAmount);
+      if (wasiyyahEl) wasiyyahEl.value = String(state.wasiyyahAmount);
       render();
-    });
 
-    estateNumEl.addEventListener('input', () => {
-      const v = parseFloat(estateNumEl.value);
-      state.totalEstate = Number.isFinite(v) && v >= 0 ? v : 0;
-      estateSliderEl.value = Math.min(50, Math.max(1, Math.round(state.totalEstate / 100000)));
-      render();
-    });
-
-    ['in-sons', 'in-daughters', 'in-brothers', 'in-sisters'].forEach(id => {
-      document.getElementById(id).addEventListener('input', render);
-    });
-
-    render();
+      globalThis.FaraidApp = {
+        calculateFaraid,
+        calculateDeductions,
+        parseLocalizedNumber,
+        localizeDigits,
+        fmtMoney,
+        frac,
+        fmtFrac,
+        I18N,
+        QURAN_REFS
+      };
+    })();
   </script>
 </body>
 </html>
