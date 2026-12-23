@@ -3,10 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var t = 'auto';
+      try { t = localStorage.getItem('faraid_theme') || 'auto'; } catch (_) {}
+      if (t !== 'light' && t !== 'dark') t = 'auto';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="color-scheme"]');
+      if (m) m.content = t === 'auto' ? 'light dark' : t;
+    })();
+  </script>
   <meta name="description" content="Trilingual Quranic Inheritance (Faraid) calculator with exact rational fractions, step-by-step math, charts, estate deductions, and Surah An-Nisa references.">
   <title>Quranic Inheritance (Faraid) | কুরআনিক উত্তরাধিকার | المواريث الشرعية</title>
   <style>
     :root {
+      color-scheme: light dark;
       --bg-canvas: oklch(0.962 0.005 245);
       --bg-surface: oklch(0.985 0.003 245);
       --bg-elevated: oklch(0.993 0.002 245);
@@ -33,8 +45,8 @@
       --on-c3: oklch(0.985 0.005 295);
       --c4: oklch(0.470 0.165 350);
       --on-c4: oklch(0.985 0.005 350);
-      --c5: oklch(0.820 0.145 82);
-      --on-c5: oklch(0.210 0.035 82);
+      --c5: oklch(0.475 0.130 78);
+      --on-c5: oklch(0.985 0.005 78);
       --c6: oklch(0.460 0.105 205);
       --on-c6: oklch(0.985 0.005 205);
       --c7: oklch(0.470 0.150 38);
@@ -48,14 +60,19 @@
       --radius-lg: 16px;
     }
 
+    [data-theme="light"] {
+      color-scheme: light;
+    }
+
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg-canvas: oklch(0.175 0.008 250);
       --bg-surface: oklch(0.225 0.009 250);
       --bg-elevated: oklch(0.275 0.011 250);
       --bg-subtle: oklch(0.255 0.010 250);
       --text-primary: oklch(0.915 0.006 250);
       --text-secondary: oklch(0.815 0.010 250);
-      --border-subtle: oklch(0.635 0.012 250);
+      --border-subtle: oklch(0.675 0.012 250);
       --border-divider: oklch(0.325 0.012 250);
       --bg-accent: oklch(0.765 0.125 250);
       --text-on-accent: oklch(0.185 0.020 250);
@@ -95,7 +112,7 @@
         --bg-subtle: oklch(0.255 0.010 250);
         --text-primary: oklch(0.915 0.006 250);
         --text-secondary: oklch(0.815 0.010 250);
-        --border-subtle: oklch(0.635 0.012 250);
+        --border-subtle: oklch(0.675 0.012 250);
         --border-divider: oklch(0.325 0.012 250);
         --bg-accent: oklch(0.765 0.125 250);
         --text-on-accent: oklch(0.185 0.020 250);
@@ -128,6 +145,13 @@
       }
     }
 
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
@@ -154,6 +178,30 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -100px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-accent);
+      color: var(--text-on-accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
     }
 
     :focus-visible {
@@ -249,6 +297,11 @@
       margin: 14px auto 0;
       padding: 0 14px;
       display: flex;
+      gap: 8px;
+    }
+    [role="tablist"] {
+      display: flex;
+      flex: 1;
       gap: 8px;
     }
     .nav-btn {
@@ -980,6 +1033,7 @@
   </style>
 </head>
 <body>
+  <a href="#widget-root" class="skip-link" id="skip-link">মূল বিষয়বস্তুতে যান</a>
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <div class="brand-wrap">
@@ -1010,7 +1064,7 @@
   </header>
 
   <nav class="nav-bar" id="nav-bar" aria-label="Main sections">
-    <div role="tablist" aria-label="Calculator views" style="display: contents;">
+    <div role="tablist" aria-label="Calculator views">
       <button type="button" role="tab" class="nav-btn is-active" id="tabbtn-calc" data-tab="calc" aria-selected="true" aria-controls="tab-calc" tabindex="0">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
         <span id="nav-calc">হিসাব</span>
@@ -1026,7 +1080,8 @@
     </div>
   </nav>
 
-  <main class="container" id="widget-root">
+  <main class="container" id="widget-root" tabindex="-1">
+    <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <!-- TAB 1: CALCULATOR -->
     <section class="tab-panel is-active" id="tab-calc" role="tabpanel" aria-labelledby="tabbtn-calc">
       <div class="kpi-strip">
@@ -1063,7 +1118,7 @@
           </div>
         </div>
 
-        <div id="deduction-alert" class="notice-banner" hidden></div>
+        <div id="deduction-alert" class="notice-banner" role="alert" hidden></div>
 
         <div class="split-bar" id="split-bar" role="img" aria-label="Share distribution bar"></div>
 
@@ -1353,21 +1408,83 @@
       const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
       const CURRENCIES = {
-        BDT: { sym: '৳', pos: 'prefix', arPos: 'suffix', unitMult: 100000, unitBn: 'লক্ষ', unitEn: 'Lakh', unitAr: 'لك', locale: 'en-IN' },
-        INR: { sym: '₹', pos: 'prefix', arPos: 'suffix', unitMult: 100000, unitBn: 'লক্ষ', unitEn: 'Lakh', unitAr: 'لك', locale: 'en-IN' },
-        USD: { sym: '$', pos: 'prefix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' },
-        SAR: { sym: 'ر.س', pos: 'suffix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' },
-        GBP: { sym: '£', pos: 'prefix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' },
-        EUR: { sym: '€', pos: 'prefix', arPos: 'suffix', unitMult: 10000, unitBn: '১০ হাজার', unitEn: '10k', unitAr: '١٠ آلاف', locale: 'en-US' }
+        BDT: {
+          sym: '৳', pos: 'prefix', arPos: 'suffix', unitMult: 100000, locale: 'en-IN',
+          presets: [
+            { amt: 500000, bn: '৫ লক্ষ', en: '5 Lakh', ar: '٥ لك' },
+            { amt: 1000000, bn: '১০ লক্ষ', en: '10 Lakh', ar: '١٠ لك' },
+            { amt: 2500000, bn: '২৫ লক্ষ', en: '25 Lakh', ar: '٢٥ لك' },
+            { amt: 5000000, bn: '৫০ লক্ষ', en: '50 Lakh', ar: '٥٠ لك' },
+            { amt: 10000000, bn: '১ কোটি', en: '1 Crore', ar: '١ كرور' }
+          ]
+        },
+        INR: {
+          sym: '₹', pos: 'prefix', arPos: 'suffix', unitMult: 100000, locale: 'en-IN',
+          presets: [
+            { amt: 500000, bn: '৫ লক্ষ', en: '5 Lakh', ar: '٥ لك' },
+            { amt: 1000000, bn: '১০ লক্ষ', en: '10 Lakh', ar: '١٠ لك' },
+            { amt: 2500000, bn: '২৫ লক্ষ', en: '25 Lakh', ar: '٢٥ لك' },
+            { amt: 5000000, bn: '৫০ লক্ষ', en: '50 Lakh', ar: '٥٠ لك' },
+            { amt: 10000000, bn: '১ কোটি', en: '1 Crore', ar: '١ كرور' }
+          ]
+        },
+        USD: {
+          sym: '$', pos: 'prefix', arPos: 'suffix', unitMult: 10000, locale: 'en-US',
+          presets: [
+            { amt: 50000, bn: '৫০ হাজার', en: '50k', ar: '٥٠ ألف' },
+            { amt: 100000, bn: '১ লক্ষ', en: '100k', ar: '١٠٠ ألف' },
+            { amt: 250000, bn: '২.৫ লক্ষ', en: '250k', ar: '٢٥٠ ألف' },
+            { amt: 500000, bn: '৫ লক্ষ', en: '500k', ar: '٥٠٠ ألف' },
+            { amt: 1000000, bn: '১০ লক্ষ', en: '1M', ar: '١ مليون' }
+          ]
+        },
+        SAR: {
+          sym: 'ر.س', pos: 'suffix', arPos: 'suffix', unitMult: 10000, locale: 'en-US',
+          presets: [
+            { amt: 50000, bn: '৫০ হাজার', en: '50k', ar: '٥٠ ألف' },
+            { amt: 100000, bn: '১ লক্ষ', en: '100k', ar: '١٠٠ ألف' },
+            { amt: 250000, bn: '২.৫ লক্ষ', en: '250k', ar: '٢٥٠ ألف' },
+            { amt: 500000, bn: '৫ লক্ষ', en: '500k', ar: '٥٠٠ ألف' },
+            { amt: 1000000, bn: '১০ লক্ষ', en: '1M', ar: '١ مليون' }
+          ]
+        },
+        GBP: {
+          sym: '£', pos: 'prefix', arPos: 'suffix', unitMult: 10000, locale: 'en-US',
+          presets: [
+            { amt: 50000, bn: '৫০ হাজার', en: '50k', ar: '٥٠ ألف' },
+            { amt: 100000, bn: '১ লক্ষ', en: '100k', ar: '١٠٠ ألف' },
+            { amt: 250000, bn: '২.৫ লক্ষ', en: '250k', ar: '٢٥٠ ألف' },
+            { amt: 500000, bn: '৫ লক্ষ', en: '500k', ar: '٥٠٠ ألف' },
+            { amt: 1000000, bn: '১০ লক্ষ', en: '1M', ar: '١ مليون' }
+          ]
+        },
+        EUR: {
+          sym: '€', pos: 'prefix', arPos: 'suffix', unitMult: 10000, locale: 'en-US',
+          presets: [
+            { amt: 50000, bn: '৫০ হাজার', en: '50k', ar: '٥٠ ألف' },
+            { amt: 100000, bn: '১ লক্ষ', en: '100k', ar: '١٠٠ ألف' },
+            { amt: 250000, bn: '২.৫ লক্ষ', en: '250k', ar: '٢٥٠ ألف' },
+            { amt: 500000, bn: '৫ লক্ষ', en: '500k', ar: '٥٠٠ ألف' },
+            { amt: 1000000, bn: '১০ লক্ষ', en: '1M', ar: '١ مليون' }
+          ]
+        }
       };
 
       function normalizeText(str) {
-        return String(str == null ? '' : str).normalize('NFC').replace(/[\u200b\ufeff]/g, '');
+        return String(str == null ? '' : str).replace(/[\u200b\ufeff]/g, '').normalize('NFC');
       }
 
       function parseLocalizedNumber(raw) {
         const clean = normalizeText(raw).trim();
-        if (!clean) return 0;
+        if (!clean || /^[-−]/.test(clean)) return 0;
+
+        let mult = 1;
+        const lower = clean.toLowerCase();
+        if (/কোটি|crore|\bcr\b/.test(lower)) mult = 10000000;
+        else if (/লক্ষ|লাখ|lakh|lac/.test(lower)) mult = 100000;
+        else if (/million|\dm\b|\bm\b/.test(lower)) mult = 1000000;
+        else if (/হাজার|thousand|\dk\b|\bk\b/.test(lower)) mult = 1000;
+
         let ascii = '';
         for (const ch of clean) {
           const code = ch.codePointAt(0);
@@ -1384,7 +1501,7 @@
           }
         }
         if (!ascii) return 0;
-        const val = parseFloat(ascii);
+        const val = parseFloat(ascii) * mult;
         return Number.isFinite(val) && val >= 0 ? val : 0;
       }
 
@@ -1405,6 +1522,7 @@
 
       // --- Exact Rational Fraction Math ---
       function gcd(a, b) {
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return 1;
         let x = Math.abs(Math.trunc(a));
         let y = Math.abs(Math.trunc(b));
         while (y !== 0) {
@@ -1416,13 +1534,14 @@
       }
 
       function lcm(a, b) {
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return 1;
         if (!a || !b) return a || b || 1;
         return Math.abs((a / gcd(a, b)) * b);
       }
 
       function frac(n, d = 1) {
         if (d === 0) throw new Error('Division by zero in fraction');
-        if (n === 0) return { n: 0, d: 1 };
+        if (!Number.isFinite(n) || !Number.isFinite(d) || n === 0) return { n: 0, d: 1 };
         const sign = (n < 0) !== (d < 0) ? -1 : 1;
         const g = gcd(n, d);
         return { n: sign * (Math.abs(n) / g), d: Math.abs(d) / g };
@@ -1443,6 +1562,7 @@
 
       const I18N = {
         bn: {
+          skipLink: 'মূল বিষয়বস্তুতে যান',
           title: 'কুরআনিক উত্তরাধিকার (ফারায়েজ)',
           subtitle: 'হানাফি ফারায়েজ নীতি • সূরা আন-নিসা ৪:১১, ৪:১২, ৪:১৭৬',
           themeAuto: 'অটো',
@@ -1589,6 +1709,7 @@
           disclaimer: 'শিক্ষামূলক সরঞ্জাম (হানাফি সিরাজিয়া ফারায়েজ নীতি ভিত্তিক) — এটি কোনো আনুষ্ঠানিক ফতোয়া নয় বা আইনি পরামর্শ নয়। বাস্তব পারিবারিক সম্পত্তি বণ্টনের পূর্বে বিজ্ঞ মুফতি বা আইন বিশেষজ্ঞের মাধ্যমে যাচাই করে নিন।'
         },
         en: {
+          skipLink: 'Skip to main content',
           title: 'Quranic Inheritance (Faraid)',
           subtitle: 'Hanafi Faraid Principles • Surah An-Nisa 4:11, 4:12, 4:176',
           themeAuto: 'Auto',
@@ -1735,6 +1856,7 @@
           disclaimer: 'Educational tool based on standard Hanafi (Sirajiyyah) Faraid principles — not a formal fatwa or legal advice. Always verify real-world estate distributions with a qualified scholar (Mufti) or legal counsel.'
         },
         ar: {
+          skipLink: 'انتقل إلى المحتوى الرئيسي',
           title: 'المواريث الشرعية (الفرائض)',
           subtitle: 'أصول الفرائض الحنفية • سورة النساء ١١، ١٢، ١٧٦',
           themeAuto: 'تلقائي',
@@ -1961,10 +2083,10 @@
       }
 
       function calculateDeductions(input = {}) {
-        const gross = Math.max(0, Number(input.grossEstate ?? input.totalEstate ?? 0) || 0);
-        const funeralCost = Math.max(0, Number(input.funeralCost ?? 0) || 0);
-        const debtAmount = Math.max(0, Number(input.debtAmount ?? 0) || 0);
-        const requestedWasiyyah = Math.max(0, Number(input.wasiyyahAmount ?? 0) || 0);
+        const gross = sanitizeNonNegNum(input.grossEstate ?? input.totalEstate, 0);
+        const funeralCost = sanitizeNonNegNum(input.funeralCost, 0);
+        const debtAmount = sanitizeNonNegNum(input.debtAmount, 0);
+        const requestedWasiyyah = sanitizeNonNegNum(input.wasiyyahAmount, 0);
         const capWasiyyah = input.capWasiyyah !== false;
 
         const afterFuneral = Math.max(0, gross - funeralCost);
@@ -1994,16 +2116,22 @@
         };
       }
 
+      function sanitizeNonNegInt(val, fallback = 0, min = 0, max = 1000) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return fallback;
+        return Math.min(max, Math.max(min, Math.trunc(num)));
+      }
+
       function normalizeInputState(raw) {
-        const lang = I18N[raw.lang] ? raw.lang : 'bn';
+        const lang = Object.prototype.hasOwnProperty.call(I18N, raw.lang) ? raw.lang : 'bn';
         const spouse = (raw.spouse === 'husband' || raw.spouse === 'wife') ? raw.spouse : 'none';
-        const wives = spouse === 'wife' ? Math.min(4, Math.max(1, Math.trunc(Number(raw.wives) || 1))) : 1;
+        const wives = spouse === 'wife' ? sanitizeNonNegInt(raw.wives, 1, 1, 4) : 1;
         const bCnt = typeof raw.brothers === 'number'
-          ? Math.max(0, Math.trunc(raw.brothers))
-          : (raw.brother ? Math.max(1, Math.trunc(Number(raw.brotherCount) || 1)) : 0);
+          ? sanitizeNonNegInt(raw.brothers, 0, 0, 1000)
+          : (raw.brother ? sanitizeNonNegInt(raw.brotherCount, 1, 1, 1000) : 0);
         const sCnt = typeof raw.sisters === 'number'
-          ? Math.max(0, Math.trunc(raw.sisters))
-          : (raw.sister ? Math.max(1, Math.trunc(Number(raw.sisterCount) || 1)) : 0);
+          ? sanitizeNonNegInt(raw.sisters, 0, 0, 1000)
+          : (raw.sister ? sanitizeNonNegInt(raw.sisterCount, 1, 1, 1000) : 0);
 
         return {
           lang,
@@ -2015,15 +2143,15 @@
           grandfather: Boolean(raw.grandfather),
           maternalGrandmother: Boolean(raw.maternalGrandmother),
           paternalGrandmother: Boolean(raw.paternalGrandmother),
-          sons: Math.max(0, Math.trunc(Number(raw.sons) || 0)),
-          daughters: Math.max(0, Math.trunc(Number(raw.daughters) || 0)),
-          grandsons: Math.max(0, Math.trunc(Number(raw.grandsons) || 0)),
-          granddaughters: Math.max(0, Math.trunc(Number(raw.granddaughters) || 0)),
+          sons: sanitizeNonNegInt(raw.sons, 0, 0, 1000),
+          daughters: sanitizeNonNegInt(raw.daughters, 0, 0, 1000),
+          grandsons: sanitizeNonNegInt(raw.grandsons, 0, 0, 1000),
+          granddaughters: sanitizeNonNegInt(raw.granddaughters, 0, 0, 1000),
           brothers: bCnt,
           sisters: sCnt,
-          consanguineBrothers: Math.max(0, Math.trunc(Number(raw.consanguineBrothers) || 0)),
-          consanguineSisters: Math.max(0, Math.trunc(Number(raw.consanguineSisters) || 0)),
-          uterineSiblings: Math.max(0, Math.trunc(Number(raw.uterineSiblings) || 0))
+          consanguineBrothers: sanitizeNonNegInt(raw.consanguineBrothers, 0, 0, 1000),
+          consanguineSisters: sanitizeNonNegInt(raw.consanguineSisters, 0, 0, 1000),
+          uterineSiblings: sanitizeNonNegInt(raw.uterineSiblings, 0, 0, 1000)
         };
       }
 
@@ -2685,42 +2813,55 @@
         return p.toString();
       }
 
+      function sanitizeNonNegNum(val, fallback = 0) {
+        const num = Number(val);
+        return Number.isFinite(num) && num >= 0 ? num : fallback;
+      }
+
       function loadHashState() {
         const raw = (location.hash || '').replace(/^#/, '');
         if (!raw || !raw.includes('=')) return;
         const p = new URLSearchParams(raw);
-        if (p.get('l') && I18N[p.get('l')]) state.lang = p.get('l');
-        if (p.get('c') && CURRENCIES[p.get('c')]) state.currency = p.get('c');
-        if (p.has('e')) state.grossEstate = Math.max(0, Number(p.get('e')) || 0);
-        state.funeralCost = Math.max(0, Number(p.get('fu')) || 0);
-        state.debtAmount = Math.max(0, Number(p.get('db')) || 0);
-        state.wasiyyahAmount = Math.max(0, Number(p.get('ws')) || 0);
+        const l = p.get('l');
+        if (l && Object.prototype.hasOwnProperty.call(I18N, l)) state.lang = l;
+        const c = p.get('c');
+        if (c && Object.prototype.hasOwnProperty.call(CURRENCIES, c)) state.currency = c;
+        if (p.has('e')) state.grossEstate = sanitizeNonNegNum(p.get('e'), 0);
+        state.funeralCost = sanitizeNonNegNum(p.get('fu'), 0);
+        state.debtAmount = sanitizeNonNegNum(p.get('db'), 0);
+        state.wasiyyahAmount = sanitizeNonNegNum(p.get('ws'), 0);
         state.capWasiyyah = p.get('cw') !== '0';
         state.spouse = (p.get('sp') === 'husband' || p.get('sp') === 'wife') ? p.get('sp') : 'none';
-        state.wives = Math.min(4, Math.max(1, Number(p.get('wv')) || 1));
+        state.wives = sanitizeNonNegInt(p.get('wv'), 1, 1, 4);
         state.spouseRadd = p.get('sr') === '1';
         state.father = p.get('fa') === '1';
         state.mother = p.get('mo') === '1';
         state.grandfather = p.get('gf') === '1';
         state.maternalGrandmother = p.get('mgm') === '1';
         state.paternalGrandmother = p.get('pgm') === '1';
-        state.sons = Math.min(20, Math.max(0, Number(p.get('so')) || 0));
-        state.daughters = Math.min(20, Math.max(0, Number(p.get('da')) || 0));
-        state.brothers = Math.min(20, Math.max(0, Number(p.get('br')) || 0));
-        state.sisters = Math.min(20, Math.max(0, Number(p.get('si')) || 0));
-        state.grandsons = Math.min(20, Math.max(0, Number(p.get('gs')) || 0));
-        state.granddaughters = Math.min(20, Math.max(0, Number(p.get('gd')) || 0));
-        state.consanguineBrothers = Math.min(20, Math.max(0, Number(p.get('cb')) || 0));
-        state.consanguineSisters = Math.min(20, Math.max(0, Number(p.get('cs')) || 0));
-        state.uterineSiblings = Math.min(20, Math.max(0, Number(p.get('us')) || 0));
+        state.sons = sanitizeNonNegInt(p.get('so'), 0, 0, 20);
+        state.daughters = sanitizeNonNegInt(p.get('da'), 0, 0, 20);
+        state.brothers = sanitizeNonNegInt(p.get('br'), 0, 0, 20);
+        state.sisters = sanitizeNonNegInt(p.get('si'), 0, 0, 20);
+        state.grandsons = sanitizeNonNegInt(p.get('gs'), 0, 0, 20);
+        state.granddaughters = sanitizeNonNegInt(p.get('gd'), 0, 0, 20);
+        state.consanguineBrothers = sanitizeNonNegInt(p.get('cb'), 0, 0, 20);
+        state.consanguineSisters = sanitizeNonNegInt(p.get('cs'), 0, 0, 20);
+        state.uterineSiblings = sanitizeNonNegInt(p.get('us'), 0, 0, 20);
       }
 
       function applyTheme(theme) {
-        state.theme = theme;
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('faraid_theme', theme); } catch (_) {}
+        const safeTheme = (theme === 'light' || theme === 'dark' || theme === 'auto') ? theme : 'auto';
+        state.theme = safeTheme;
+        document.documentElement.setAttribute('data-theme', safeTheme);
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = safeTheme === 'auto' ? 'light dark' : safeTheme;
+        try {
+          if (safeTheme === 'auto') localStorage.removeItem('faraid_theme');
+          else localStorage.setItem('faraid_theme', safeTheme);
+        } catch (_) {}
         document.querySelectorAll('[data-theme-btn]').forEach((b) => {
-          const active = b.dataset.themeBtn === theme;
+          const active = b.dataset.themeBtn === safeTheme;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
@@ -2745,6 +2886,7 @@
         document.documentElement.setAttribute('lang', lang);
         document.documentElement.setAttribute('dir', dir);
 
+        setText('skip-link', t.skipLink);
         setText('app-title', t.title);
         setText('app-subtitle', t.subtitle);
         setText('theme-auto', t.themeAuto);
@@ -2809,10 +2951,13 @@
         setText('disclaimer-text', t.disclaimer);
 
         const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
-        const unitLabel = lang === 'bn' ? cur.unitBn : lang === 'ar' ? cur.unitAr : cur.unitEn;
-        document.querySelectorAll('[data-amt-mult]').forEach((btn) => {
-          const mult = Number(btn.dataset.amtMult);
-          btn.textContent = `${localizeDigits(mult, lang)} ${unitLabel}`;
+        const presets = cur.presets || [];
+        document.querySelectorAll('[data-amt-mult]').forEach((btn, idx) => {
+          const p = presets[idx];
+          if (p) {
+            btn.dataset.amtVal = String(p.amt);
+            btn.textContent = p[lang] || p.en;
+          }
         });
       }
 
@@ -3485,10 +3630,10 @@
       document.querySelectorAll('[data-amt-mult]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
-          const mult = Number(btn.dataset.amtMult);
-          state.grossEstate = mult * cur.unitMult;
+          const amt = Number(btn.dataset.amtVal) || (Number(btn.dataset.amtMult) * cur.unitMult);
+          state.grossEstate = amt;
           if (estateNumEl) estateNumEl.value = String(state.grossEstate);
-          if (estateSliderEl) estateSliderEl.value = String(Math.min(100, mult));
+          if (estateSliderEl) estateSliderEl.value = String(Math.min(100, Math.max(0, Math.round(amt / cur.unitMult))));
           render();
         });
       });
@@ -3561,12 +3706,18 @@
         });
       });
 
+      function announceStatus(msg) {
+        const sr = document.getElementById('sr-status');
+        if (sr) sr.textContent = msg;
+      }
+
       function flashButtonFeedback(btnId, spanId, tempText, restoreKey) {
         const btn = document.getElementById(btnId);
         const span = document.getElementById(spanId);
         if (!btn || !span) return;
         btn.classList.add('is-copied');
         span.textContent = tempText;
+        announceStatus(tempText);
         setTimeout(() => {
           btn.classList.remove('is-copied');
           span.textContent = I18N[state.lang][restoreKey];
@@ -3604,27 +3755,51 @@
       }
 
       // Initialize from saved theme & URL hash
+      function syncEstateInputs() {
+        const cur = CURRENCIES[state.currency] || CURRENCIES.BDT;
+        if (estateNumEl) estateNumEl.value = String(state.grossEstate);
+        if (estateSliderEl) {
+          estateSliderEl.value = String(Math.min(100, Math.max(0, Math.round(state.grossEstate / cur.unitMult))));
+        }
+        if (funeralEl) funeralEl.value = String(state.funeralCost);
+        if (debtEl) debtEl.value = String(state.debtAmount);
+        if (wasiyyahEl) wasiyyahEl.value = String(state.wasiyyahAmount);
+      }
+
       try {
         const savedTheme = localStorage.getItem('faraid_theme');
         if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') {
           applyTheme(savedTheme);
         }
       } catch (_) {}
+
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'faraid_theme') {
+            applyTheme(e.newValue || 'auto');
+          }
+        });
+        window.addEventListener('hashchange', () => {
+          loadHashState();
+          syncEstateInputs();
+          render();
+        });
+      }
+
       loadHashState();
-      if (estateNumEl) estateNumEl.value = String(state.grossEstate);
-      if (funeralEl) funeralEl.value = String(state.funeralCost);
-      if (debtEl) debtEl.value = String(state.debtAmount);
-      if (wasiyyahEl) wasiyyahEl.value = String(state.wasiyyahAmount);
+      syncEstateInputs();
       render();
 
       globalThis.FaraidApp = {
         calculateFaraid,
         calculateDeductions,
+        normalizeText,
         parseLocalizedNumber,
         localizeDigits,
         fmtMoney,
         frac,
         fmtFrac,
+        CURRENCIES,
         I18N,
         QURAN_REFS
       };

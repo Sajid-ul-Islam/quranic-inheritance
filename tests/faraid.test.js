@@ -7,7 +7,8 @@ const htmlPath = new URL('../index.html', import.meta.url);
 const html = fs.readFileSync(htmlPath, 'utf8');
 
 function loadAppFromHtml(srcHtml, opts = {}) {
-  const match = srcHtml.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/i);
+  const scripts = Array.from(srcHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi));
+  const match = scripts.find((m) => m[1].includes('FaraidApp')) || scripts[scripts.length - 1];
   assert.ok(match, 'Expected inline <script> in index.html');
 
   const elements = new Map();
@@ -91,7 +92,8 @@ function loadAppFromHtml(srcHtml, opts = {}) {
     localStorage: {
       _store: {},
       getItem(k) { return Object.prototype.hasOwnProperty.call(this._store, k) ? this._store[k] : null; },
-      setItem(k, v) { this._store[k] = String(v); }
+      setItem(k, v) { this._store[k] = String(v); },
+      removeItem(k) { delete this._store[k]; }
     },
     window: null,
     document: {
